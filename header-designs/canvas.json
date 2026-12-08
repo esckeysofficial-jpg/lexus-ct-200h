@@ -1,0 +1,58 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-06T21:18:59Z"
+ },
+ "title": "CT 200h header: 5 drawing styles",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 880,
+   "h": 420,
+   "title": "1. Shaded illustration"
+  },
+  "Blueprint.dc.html": {
+   "x": 960,
+   "y": 0,
+   "w": 880,
+   "h": 420,
+   "title": "2. Low-poly"
+  },
+  "Silhouette.dc.html": {
+   "x": 0,
+   "y": 540,
+   "w": 880,
+   "h": 420,
+   "title": "3. Pixel art"
+  },
+  "Flat.dc.html": {
+   "x": 960,
+   "y": 540,
+   "w": 880,
+   "h": 420,
+   "title": "4. Top-down view"
+  },
+  "Sketch.dc.html": {
+   "x": 0,
+   "y": 1080,
+   "w": 880,
+   "h": 420,
+   "title": "5. Front view icon"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Blueprint.dc.html",
+  "Silhouette.dc.html",
+  "Flat.dc.html",
+  "Sketch.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
