@@ -139,7 +139,7 @@ const rowHTML=r=>`<div class="prow"><label class="pw">Part<input data-k="name" v
   <button type="button" class="btn del prm" aria-label="Remove this part">Remove part</button></div>`;
 const itemsText=d=>Array.isArray(d.items)&&d.items.length?d.items.map(i=>`<div class="pi"><b>${esc(i.name||'Part')}</b>${i.brand||i.pn?` · ${esc([i.brand,i.pn].filter(Boolean).join(' '))}`:''}${+i.qty>1?` ×${esc(i.qty)}`:''}${i.price!==''&&i.price!=null?` · ${esc(eur((+i.price||0)*(+i.qty||1)))}`:''}</div>`).join(''):(esc(d.brand)+(d.part?`<br><small>${esc(d.part)}</small>`:''));
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
-const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:CAR}<label class="photo-btn">${okPhoto(S.photo)?'Change photo':'Add a photo of your car'}<input type="file" id="photo" class="vh" accept="image/*"></label></div>`;
+const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:CAR}<label class="photo-btn">${okPhoto(S.photo)?'Change photo':'Add a photo of your car'}<input type="file" id="photo" class="vh" accept="image/*"></label>${okPhoto(S.photo)?' <button type="button" class="photo-btn" data-act="rmphoto">Show the drawing instead</button>':''}</div>`;
 let q='';
 function regHTML(){
   const cur=lastKm(), G=[...new Set(S.regular.map(r=>r.grp))];
@@ -364,6 +364,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab
   else if(a==='regdone')doneForm(S.regular.find(r=>r.id===id),false,true);
   else if(a==='regedit')regForm(S.regular.find(r=>r.id===id));
   else if(a==='regadd')regForm();
+  else if(a==='rmphoto'){delete S.photo;delete S.photoCredit;save('Photo removed')}
   else if(a==='exp-json')download('ct200h-service-log-'+today()+'.json',JSON.stringify(S,null,1),'application/json');
   else if(a==='exp-csv')download('ct200h-done-works-'+today()+'.csv',csv(),'text/csv;charset=utf-8');
 });
