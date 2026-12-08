@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a dark blue header with a car illustration, a cost-by-category bar chart, search, and backup export."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
 /* VOICE: calm, practical owner's logbook.
    IDEA: a dealer service book — planned pages, then stamped "done" entries.
    PICTURE: the working list itself, with a stamp-like done column.
@@ -340,7 +340,7 @@ function restore(f){
 }
 
 function buildDoc(){
-  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a dark blue header with a car illustration, a cost-by-category bar chart, search, and backup export."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
 }
 let busy=false,again=false;
 async function save(msg){
