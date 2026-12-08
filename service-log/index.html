@@ -225,7 +225,7 @@ function buildCar3D(THREE,host){
   const wheels=[];
   for(const x of [200,600])for(const sgn of [1,-1]){const w=wheel();w.position.set(x,-226,sgn*112);if(sgn<0)w.rotation.y=Math.PI;car.add(w);wheels.push(w)}
   car.scale.setScalar(S);car.position.set(-4*1,2.76*1,0);
-  // floor: dark glossy + neon underglow
+  // floor: shadow catcher + neon underglow
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.55}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
   const gc=document.createElement('canvas');gc.width=gc.height=128;const gx=gc.getContext('2d'),gr=gx.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,229,255,1)');gr.addColorStop(.5,'rgba(0,160,255,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');gx.fillStyle=gr;gx.fillRect(0,0,128,128);
   const glow=new THREE.Mesh(new THREE.PlaneGeometry(8.5,3.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(gc),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));glow.rotation.x=-Math.PI/2;glow.position.y=.01;scene.add(glow);
@@ -234,7 +234,6 @@ function buildCar3D(THREE,host){
   const rim1=new THREE.PointLight(0xc13bff,20,14);rim1.position.set(-5,2.5,-4);scene.add(rim1);
   const rim2=new THREE.PointLight(0x00e5ff,14,14);rim2.position.set(5,2,4);scene.add(rim2);
   scene.add(new THREE.HemisphereLight(0x8899ff,0x080410,.5));
-  // fog-like fade of the floor edge
   let yaw=-.65,vel=0,drag=false,lx=0,last=performance.now(),auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,visible=true;
   const place=()=>{const r=7.4;cam.position.set(Math.sin(yaw)*r,1.55,Math.cos(yaw)*r);cam.lookAt(0,.9,0)};
   const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!visible)return;
@@ -247,8 +246,8 @@ function buildCar3D(THREE,host){
   const up=()=>{drag=false;el.style.cursor='grab'};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting&&!document.hidden});io.observe(el);
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden});
-  const ro=new ResizeObserver(()=>resize());
-  return {el,attach(h){if(host!==h){ro.disconnect();host=h;ro.observe(h)}h.appendChild(el);resize();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}},setYaw(v){yaw=v}};
+  const ro=new ResizeObserver(()=>resize());let seen=null;
+  return {el,attach(h){if(seen!==h){ro.disconnect();host=seen=h;ro.observe(h)}h.appendChild(el);resize();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}},setYaw(v){yaw=v}};
 }
 let C3=null;
 function mount3d(){const st=root.querySelector('.stage');if(st&&C3){st.classList.add('on');C3.attach(st)}}
