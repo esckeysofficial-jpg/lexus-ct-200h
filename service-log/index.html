@@ -310,7 +310,10 @@ function regForm(r){
     tab='regular';save()};
 }
 
-function download(name,text,type){
+let dl;
+async function download(name,text,type){
+  if(dl===undefined){try{dl=await window.claude?.use?.('downloads')||null}catch(e){dl=null}}
+  if(dl){try{await dl.save({filename:name,data:text})}catch(e){if(e&&e.code!=='declined')say('Could not download the file here ('+(e&&e.code||'error')+').',5000)}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
