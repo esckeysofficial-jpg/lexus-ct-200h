@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a dark blue header with a car illustration, a cost-by-category bar chart, search, and backup export."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a studio header with a 3D model of the car you can turn, a cost-by-category bar chart, search, and backup export."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
 /* VOICE: calm, practical owner's logbook.
    IDEA: a dealer service book — planned pages, then stamped "done" entries.
    PICTURE: the working list itself, with a stamp-like done column.
@@ -141,7 +141,7 @@ const rowHTML=r=>`<div class="prow"><label class="pw">Part<input data-k="name" v
 const itemsText=d=>Array.isArray(d.items)&&d.items.length?d.items.map(i=>`<div class="pi"><b>${esc(i.name||'Part')}</b>${i.brand||i.pn?` · ${esc([i.brand,i.pn].filter(Boolean).join(' '))}`:''}${+i.qty>1?` ×${esc(i.qty)}`:''}${i.price!==''&&i.price!=null?` · ${esc(eur((+i.price||0)*(+i.qty||1)))}`:''}</div>`).join(''):(esc(d.brand)+(d.part?`<br><small>${esc(d.part)}</small>`:''));
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
 const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:`<div class="stage${C3?' on':''}">${CAR}</div><div class="hint">Drag the car to turn it</div>`}<label class="photo-btn">${okPhoto(S.photo)?'Change photo':'Add a photo of your car'}<input type="file" id="photo" class="vh" accept="image/*"></label>${okPhoto(S.photo)?' <button type="button" class="photo-btn" data-act="rmphoto">Show the drawing instead</button>':''}</div>`;
-function buildCar3D(THREE,host){
+function buildCar3D(THREE,host,model){
   const W=()=>host.clientWidth||600,H=()=>host.clientHeight||300;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());
@@ -220,7 +220,7 @@ function buildCar3D(THREE,host){
     const k=matOf(xm,Math.max(p[2],q[2]),(p[1]+q[1])/2,(p[0]+q[0])/2,rings[i].s);groups[k].push(a,b,c,c,b,d)}
   const g=new THREE.BufferGeometry(),idx=[];g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   groups.forEach((arr,k)=>{if(arr.length){g.addGroup(idx.length,arr.length,k);for(const v of arr)idx.push(v)}});g.setIndex(idx);g.computeVertexNormals();
-  const car=new THREE.Group();scene.add(car);
+  const car=new THREE.Group();scene.add(car);if(model){car.visible=false;scene.add(model)}
   const body=new THREE.Mesh(g,MATS);body.castShadow=true;body.receiveShadow=true;car.add(body);
   // wheel wells
   for(const a of [FA,RA]){const wl=new THREE.Mesh(new THREE.CylinderGeometry(AR-.005,AR-.005,1.62,40),new THREE.MeshStandardMaterial({color:0x050506,roughness:1}));wl.rotation.x=Math.PI/2;wl.position.set(a,.335,0);car.add(wl)}
@@ -274,12 +274,53 @@ function buildCar3D(THREE,host){
   const ro=new ResizeObserver(()=>resize());let seen=null;
   return {el,attach(h){if(seen!==h){ro.disconnect();host=seen=h;ro.observe(h)}h.appendChild(el);resize();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}},setYaw(v){yaw=v}};
 }
+function styleCar(THREE,root){
+  const P=(o)=>new THREE.MeshPhysicalMaterial(o),S=(o)=>new THREE.MeshStandardMaterial(o);
+  const M={
+    paint:P({color:0xf4f4f2,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.05}),
+    trim:S({color:0x2a2c30,roughness:.4,metalness:.5}),
+    rim:S({color:0xc8ccd2,roughness:.22,metalness:.95}),
+    chrome:S({color:0xeef1f4,roughness:.08,metalness:1}),
+    black:P({color:0x050505,roughness:.15,clearcoat:1}),
+    glass:P({color:0x0b0f15,roughness:.02,metalness:0,transparent:true,opacity:.55,depthWrite:false}),
+    lens:P({color:0xffffff,roughness:0,metalness:0,transmission:0,transparent:true,opacity:.18,depthWrite:false}),
+    lamp:S({color:0xe9eef4,roughness:.1,metalness:.9,emissive:0xdbe8ff,emissiveIntensity:.25}),
+    amber:S({color:0xf0a040,roughness:.2,metalness:.3,transparent:true,opacity:.8}),
+    red:P({color:0x9a0a12,roughness:.1,clearcoat:1,emissive:0x400006,emissiveIntensity:.5}),
+    tyre:S({color:0x151618,roughness:.92}),
+    interior:S({color:0x2c2c2e,roughness:.85}),
+    mech:S({color:0x3a3c40,roughness:.6,metalness:.4})};
+  const pick=(n,inWheel)=>{
+    if(/^lexkovl_body$/.test(n))return M.paint;
+    if(/^etk800$/.test(n))return inWheel?M.rim:M.trim;
+    if(/sunburst|badges|mirror|vivace_logo|pribor/.test(n))return M.chrome;
+    if(/blackgl/.test(n))return M.black;
+    if(/^vivace_glass$/.test(n))return M.glass;
+    if(/glass123/.test(n))return M.lens;
+    if(/headlight|runninglight|foglight|highlight/.test(n))return M.lamp;
+    if(/signal/.test(n))return M.amber;
+    if(/taillight|brake|fara3|reverselight/.test(n))return M.red;
+    if(/tire/.test(n))return M.tyre;
+    if(/koja|carpet|interior|speakers|dash|belt|seat|etk800_gauges|vehicle_detail|vehicle_mesh/.test(n))return M.interior;
+    if(/mechanical|vivace$|engine|EV|rally/.test(n))return M.mech;
+    return null};
+  root.traverse(o=>{if(!o.isMesh)return;let w=false,p=o;while(p){if(/^W-?\d/.test(p.name)){w=true;break}p=p.parent}
+    const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=true});
+  return M}
+// Real car model (car.glb beside this page): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
+async function loadModel(THREE){
+  const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
+  const r=await fetch('car.glb');if(!r.ok)throw new Error('no model');
+  const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(await r.arrayBuffer(),'');
+  const m=g.scene;styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(m),w=new THREE.Group();m.position.set(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);w.add(m);return w}
 let C3=null;
 function mount3d(){const st=root.querySelector('.stage');if(st&&C3){st.classList.add('on');C3.attach(st)}}
 async function load3d(){
   try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
-    const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
-    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body);mount3d()}catch(e){C3=null}
+    const THREE=await import('three');let model=null;
+    try{model=await loadModel(THREE)}catch(e){model=null}
+    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body,model);mount3d()}catch(e){C3=null}
 }
 let q='';
 function regHTML(){
@@ -482,7 +523,7 @@ function restore(f){
 }
 
 function buildDoc(){
-  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a dark blue header with a car illustration, a cost-by-category bar chart, search, and backup export."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a studio header with a 3D model of the car you can turn, a cost-by-category bar chart, search, and backup export."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</'+'script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
 }
 let busy=false,again=false;
 async function save(msg){
