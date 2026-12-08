@@ -89,6 +89,8 @@ input,select,textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:1
 .cl{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct{display:flex;align-items:center;gap:8px}.ct i{display:block;height:18px;min-width:2px;background:var(--acc);border-radius:0 4px 4px 0}.ct b{font-size:14px;font-weight:600;white-space:nowrap}
 .tip{position:fixed;z-index:11;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.tip b{font-size:14px}
 @media(max-width:600px){.cb{grid-template-columns:minmax(0,1fr)}.cb{gap:2px}}
+.signin{max-width:460px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px}.signin h2{margin:0 0 6px}.signin p{color:var(--mut);margin:0 0 18px}
+.acct{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px}
 .data{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.data div{flex:1 1 240px}.data small{display:block;color:var(--mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>
@@ -307,7 +309,7 @@ function styleCar(THREE,root){
     if(/mechanical|vivace$|engine|EV|rally/.test(n))return M.mech;
     return null};
   root.traverse(o=>{if(!o.isMesh)return;let w=false,p=o;while(p){if(/^W-?\d/.test(p.name)){w=true;break}p=p.parent}
-    const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=true});
+    const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=false});
   return M}
 // Real car model (car-model.txt beside this page: the GLB as base64, since artifacts only serve text and media types): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
 async function loadModel(THREE){
@@ -364,6 +366,7 @@ function filterDone(){
   document.getElementById('qtot').textContent=w.length?`${n} of ${all} · ${eur(sum)}`:'';document.getElementById('qnone').hidden=n>0;
 }
 function render(){
+  if(gate()){root.innerHTML=gateHTML();mount3d();return}
   const spent=S.done.reduce((a,d)=>a+tot(d),0), lk=lastKm();
   const groups=CATS.map(c=>[c,S.planned.filter(p=>p.cat===c)]).filter(g=>g[1].length);
   const done=[...S.done].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(+b.km||0)-(+a.km||0));
@@ -385,7 +388,7 @@ function render(){
   :tab==='regular'?regHTML():doneHTML(done)}
   </div>
   <section class="data" aria-label="Backup"><div><b>Your data</b><small>Keep a copy of the whole log, restore it, or open your history in a spreadsheet.</small></div>
-   <button class="btn" data-act="exp-json">Download backup</button><button class="btn" data-act="exp-csv"${S.done.length?'':' disabled'}>Export done works (CSV)</button><label class="btn">Restore backup<input type="file" id="imp" class="vh" accept=".json,application/json"></label></section>
+   <button class="btn" data-act="exp-json">Download backup</button><button class="btn" data-act="exp-csv"${S.done.length?'':' disabled'}>Export done works (CSV)</button><label class="btn">Restore backup<input type="file" id="imp" class="vh" accept=".json,application/json"></label></section>${acctHTML()}
   </div>`;
   if(ro)document.getElementById('ro').style.display='block';
   if(tab==='done')filterDone();
@@ -402,7 +405,7 @@ function openDlg(html){
   f.addEventListener('input',()=>{dirty=true});
   const first=f.querySelector('input:not([type=hidden]),select,textarea,button');if(first)first.focus();
 }
-function close(){if(!ov.classList.contains('on'))return;ov.classList.remove('on');ov.innerHTML='';if(lastFocus&&lastFocus.isConnected)lastFocus.focus();lastFocus=null}
+function close(){if(!ov.classList.contains('on'))return;ov.classList.remove('on');ov.innerHTML='';if(lastFocus&&lastFocus.isConnected)lastFocus.focus();lastFocus=null;if(pend){pend=false;render()}}
 ov.addEventListener('click',e=>{if(e.target!==ov)return;if(dirty)say('You have unsaved changes: press Cancel to discard them.',3000);else close()});
 document.addEventListener('keydown',e=>{
   if(!ov.classList.contains('on'))return;
@@ -531,10 +534,10 @@ function buildDoc(){
 let busy=false,again=false;
 async function save(msg){
   close();try{location.hash=tab}catch(e){}render();
-  if(!api){say('Not saved: this view cannot save changes.',4000);return}
+  if(!api){say(gate()?'Sign in first to save changes.':'Not saved: this view cannot save changes.',4000);return}
   if(busy){again=true;return}
   busy=true;say('Saving…');
-  try{do{again=false;await api.publish(buildDoc())}while(again);say(msg||'Saved',1500)}
+  try{do{again=false;await(api.save?api.save():api.publish(buildDoc()))}while(again);say(msg||'Saved',1500)}
   catch(e){say('Could not save ('+(e&&e.message||'error')+'). Try again.',6000)}
   finally{busy=false}
 }
@@ -550,6 +553,8 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab
   else if(a==='regdone')doneForm(S.regular.find(r=>r.id===id),false,true);
   else if(a==='regedit')regForm(S.regular.find(r=>r.id===id));
   else if(a==='regadd')regForm();
+  else if(a==='signin')signIn();
+  else if(a==='signout'){if(FB)FB.A.signOut(FB.auth)}
   else if(a==='rmphoto'){delete S.photo;delete S.photoCredit;save('Photo removed')}
   else if(a==='exp-json')download('ct200h-service-log-'+today()+'.json',JSON.stringify(S,null,1),'application/json');
   else if(a==='exp-csv')download('ct200h-done-works-'+today()+'.csv',csv(),'text/csv;charset=utf-8');
@@ -579,6 +584,43 @@ root.addEventListener('change',e=>{
   im.onload=()=>{const w=Math.min(1100,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);S.photo=c.toDataURL('image/jpeg',.8);S.photoCredit='';save('Photo saved')};
   im.onerror=()=>{URL.revokeObjectURL(u);say('That file could not be read as an image.',4000)};im.src=u});
 window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==tab){tab=t;render()}});
+// ---- Hosted app (GitHub Pages): Google sign-in + Firestore sync, or this device only when no Firebase config ----
+let mode='artifact',user,authReady=false,FB=null,unsub=null,pend=false;
+const LS='ct200h-service-log';
+function replaceS(d){if(!d||!Array.isArray(d.planned)||!Array.isArray(d.done))return false;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);
+  S.regular=Array.isArray(S.regular)?S.regular:[];S.odo=S.odo&&typeof S.odo==='object'?S.odo:{km:'',date:''};return true}
+function useLocal(){try{const j=localStorage.getItem(LS);if(j)replaceS(JSON.parse(j))}catch(e){}
+  api={save:async()=>{localStorage.setItem(LS,JSON.stringify(S))}};ro=false;render()}
+async function hosted(){
+  const cfg=window.FB_CONFIG;if(!cfg||!cfg.apiKey){mode='local';useLocal();return}
+  mode='cloud';render();
+  const B='https://www.gstatic.com/firebasejs/13.4.0/';
+  const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const app=initializeApp(cfg),auth=A.getAuth(app);let db;
+  try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+  FB={A,F,auth,db};A.getRedirectResult(auth).catch(e=>say('Sign-in failed ('+(e.code||'error')+').',6000));
+  A.onAuthStateChanged(auth,u=>{user=u;authReady=true;if(unsub){unsub();unsub=null}api=null;
+    if(!u){render();return}
+    const ref=F.doc(db,'logs',u.uid);let first=true;
+    api={save:async()=>F.setDoc(ref,{data:JSON.stringify(S),at:Date.now(),by:u.email||''})};
+    unsub=F.onSnapshot(ref,snap=>{
+      if(!snap.exists()){if(first){first=false;let seed=null;try{seed=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(seed)replaceS(seed);api.save().catch(()=>{})}render();return}
+      first=false;if(snap.metadata.hasPendingWrites)return;
+      let d;try{d=JSON.parse(snap.data().data)}catch(e){return}
+      if(replaceS(d)){if(ov.classList.contains('on'))pend=true;else render()}
+    },e=>say('Sync error ('+(e.code||'error')+'). Your changes stay on this device until it reconnects.',6000));
+    render()})}
+async function signIn(){if(!FB)return;const {A,auth}=FB,pr=new A.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  try{await A.signInWithPopup(auth,pr)}catch(e){if(/popup|cancelled-popup|operation-not-supported/.test(e.code||'')&&e.code!=='auth/popup-closed-by-user')await A.signInWithRedirect(auth,pr);else if(e.code!=='auth/popup-closed-by-user')say('Sign-in failed ('+(e.code||'error')+').',6000)}}
+const gate=()=>mode==='cloud'&&!user;
+function gateHTML(){return `<div class="hero"><div class="in"><div><p class="kick">Service log</p><h1>Lexus CT 200h</h1><p>2011 · 1.8 Hybrid · White</p></div>${carPic()}</div></div>
+  <div class="wrap"><div class="signin">${authReady?`<h2>Sign in to open your log</h2><p>Your log is saved to your Google account, so your phone and computer show the same entries.</p><button class="btn pri" data-act="signin">Sign in with Google</button>`:'<p>Loading…</p>'}</div></div>`}
+function acctHTML(){return mode==='cloud'&&user?`<section class="acct"><span>Synced to <b>${esc(user.email||user.displayName||'your account')}</b></span><button class="btn" data-act="signout">Sign out</button></section>`
+  :mode==='local'?'<section class="acct"><span>Saved on this device only. Cloud sync is not set up yet.</span></section>':''}
 render();load3d();
-(async()=>{try{api=await window.claude?.use?.('artifact')}catch(e){api=null}if(!api){ro=true;render()}})();
+if('serviceWorker' in navigator&&!window.claude&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{api=await window.claude?.use?.('artifact')}catch(e){api=null}
+  if(api)return;
+  if(!window.claude&&/^https?:$/.test(location.protocol)){try{await hosted()}catch(e){mode='local';useLocal();say('Cloud sync could not start: saving on this device only.',6000)}return}
+  ro=true;render()})();
 }</script></body></html>
