@@ -307,11 +307,12 @@ function styleCar(THREE,root){
   root.traverse(o=>{if(!o.isMesh)return;let w=false,p=o;while(p){if(/^W-?\d/.test(p.name)){w=true;break}p=p.parent}
     const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=true});
   return M}
-// Real car model (car.glb beside this page): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
+// Real car model (car-model.txt beside this page: the GLB as base64, since artifacts only serve text and media types): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
 async function loadModel(THREE){
   const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
-  const r=await fetch('car.glb');if(!r.ok)throw new Error('no model');
-  const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(await r.arrayBuffer(),'');
+  const r=await fetch('car-model.txt');if(!r.ok)throw new Error('no model');
+  const b64=atob((await r.text()).trim()),buf=new Uint8Array(b64.length);for(let i=0;i<b64.length;i++)buf[i]=b64.charCodeAt(i);
+  const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(buf.buffer,'');
   const m=g.scene;styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
   const b=new THREE.Box3().setFromObject(m),w=new THREE.Group();m.position.set(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);w.add(m);return w}
 let C3=null;
