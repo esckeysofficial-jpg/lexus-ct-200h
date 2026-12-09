@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a studio header with a 3D model of the car you can turn, a cost-by-category bar chart, search, and backup export."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">
 /* VOICE: calm, practical owner's logbook.
    IDEA: a dealer service book — planned pages, then stamped "done" entries.
    PICTURE: the working list itself, with a stamp-like done column.
@@ -20,7 +20,7 @@ header h1{font-size:clamp(30px,5vw,44px);margin:0}header p{margin:4px 0 0;color:
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
 .sp{flex:1}
 .btn{font:600 15px Barlow,system-ui,sans-serif;border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1530)}
 .btn.ok{background:var(--okbg);border-color:transparent;color:var(--ok);white-space:nowrap}
 .btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .grp h2{font-size:20px;margin:22px 0 8px;color:var(--mut)}
@@ -44,17 +44,17 @@ input,select,textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:1
 .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.acts .sp{flex:1}
 .btn.del{color:var(--bad)}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:10}
-.ro{background:#fff3cd;color:#5c4400;padding:10px 14px;border-radius:10px;margin-bottom:12px;display:none}
-.hero{background:var(--card);border-bottom:1px solid var(--line);padding:clamp(20px,3vw,36px) max(4vw,14px) 24px}
-.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
-.hero h1{font-size:clamp(30px,5vw,44px);margin:0;letter-spacing:-.01em}.hero p{margin:6px 0 0;color:var(--mut)}
-.hero svg.car{width:100%;height:auto;display:block;color:var(--mut)}
+.ro{background:light-dark(#fff3cd,#3a2e10);color:light-dark(#5c4400,#f5d98a);padding:10px 14px;border-radius:10px;margin-bottom:12px;display:none}
+.hero{background:radial-gradient(70% 70% at 68% 62%,#4b4f58 0,#2d3036 55%,#1b1d21 100%);color:#fff;padding:clamp(20px,3vw,36px) max(4vw,14px) 26px;color-scheme:dark}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,56px);margin:0;letter-spacing:-.01em}.hero p{margin:6px 0 0;color:#a9b6d3}.hero .kick{font:600 13px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9c3d6;margin:0 0 6px}
+.hero svg.car{width:100%;height:auto;display:block}
+.stage{position:relative;aspect-ratio:720/290}.stage canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}.stage.on svg.car{visibility:hidden}.hint{font-size:13px;color:#a4abb8;margin-top:-4px;display:none}.stage.on+.hint{display:block}
 .hero .stats{max-width:1100px;margin:22px auto 0}
-@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg.car{max-width:460px}}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .item{transition:transform .15s,box-shadow .15s;border-left:4px solid var(--c,var(--line))}.item:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .pic{position:relative}.credit{font-size:12px;color:#a9b6d3;margin-top:6px;text-align:right}.carimg{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.pic{text-align:center}.photo-btn{display:inline-block;margin-top:10px;background:rgba(10,15,28,.7);color:#eef2fa;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font:600 14px Barlow,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.pic{text-align:center}.photo-btn{display:inline-block;margin-top:10px;background:rgba(255,255,255,.08);color:#f1f3f6;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;font:600 14px Barlow,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
 .photo-btn:focus-within{outline:3px solid #6ea6ff}
 .badge{background:var(--bad);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px;margin-left:4px;vertical-align:2px}
 .odo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:6px}
@@ -65,15 +65,33 @@ input,select,textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:1
 .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}.meta span{white-space:nowrap}.lft{font-weight:600}
 .bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
 .reg.soon .bar i{background:#e8a317}.reg.over .bar i{background:var(--bad)}
-.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--okbg);color:var(--ok)}.pill.soon{background:#fff1cc;color:#8a5a00}.pill.over{background:light-dark(#fde5e3,#3a1a1a);color:var(--bad)}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--okbg);color:var(--ok)}.pill.soon{background:light-dark(#fff1cc,#3a2e10);color:light-dark(#8a5a00,#f5c76a)}.pill.over{background:light-dark(#fde5e3,#3a1a1a);color:var(--bad)}
 .buy{margin-top:8px;font-size:14px;background:var(--bg);border-radius:8px;padding:8px 10px}.buy span{font-weight:600;font-size:12px;color:var(--mut)}.buy ul{margin:2px 0 0;padding-left:18px}.buy li{margin:1px 0}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.ph span{font-weight:600;color:var(--ok);white-space:nowrap}
 .prow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--bg)}
 .prow label{font-size:13px;color:var(--mut)}.prow input{margin-top:2px;background:var(--card)}.prow .pw,.prow .prm{grid-column:1/-1}.prm{min-height:36px;padding:4px 10px;justify-self:end}
 .pi{margin-bottom:3px}
 .dlg{animation:pop .18s ease-out}@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}}
-@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg.car{max-width:420px;margin:0 auto}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:700px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg.car,.carimg{max-width:440px;margin:0 auto}}
+.hero .stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);backdrop-filter:blur(4px)}.hero .stat span{color:#a9b6d3}.hero .stat .num{color:#fff}.hero .stat.warn .num{color:#ffb86b}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.stack tr[hidden]{display:none}}
+[hidden]{display:none!important}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.item .t:focus-visible,.reg .t:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+.reg .t{cursor:pointer}.addreg{margin-top:8px}
+.btn:disabled{opacity:.5;cursor:default}label.btn{display:inline-flex;align-items:center}label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.dbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.dbar input{flex:1 1 240px;margin:0}.dbar span{color:var(--mut);font-size:14px}
+.costs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.ch-h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.ch-h h2{font-size:22px;margin:0}
+.ch-sub{color:var(--mut);font-size:14px;margin:2px 0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{font:600 14px Barlow,system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;padding:5px 4px;border-radius:8px;cursor:default}.cb:hover,.cb:focus-visible{background:var(--bg);outline:none}
+.cl{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct{display:flex;align-items:center;gap:8px}.ct i{display:block;height:18px;min-width:2px;background:var(--acc);border-radius:0 4px 4px 0}.ct b{font-size:14px;font-weight:600;white-space:nowrap}
+.tip{position:fixed;z-index:11;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.tip b{font-size:14px}
+@media(max-width:600px){.cb{grid-template-columns:minmax(0,1fr)}.cb{gap:2px}}
+.signin{max-width:460px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 22px}.signin h2{margin:0 0 6px}.signin p{color:var(--mut);margin:0 0 18px}
+.acct{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;color:var(--mut);font-size:14px}
+.data{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.data div{flex:1 1 240px}.data small{display:block;color:var(--mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>
 <script type="application/json" id="state">{"planned":[{"id":"p1","name":"Engine oil + oil filter","cat":"Fluids & filters","note":"0W-20, ~4.2 L with filter. Every 10,000 km or yearly.","rep":true,"buy":["Engine oil 0W-20, 5 L","Oil filter cartridge (Toyota 04152-YZZA6)","Drain plug washer (Toyota 90430-12031)"]},{"id":"p2","name":"Engine air filter","cat":"Fluids & filters","note":"Every 20,000–30,000 km.","rep":true},{"id":"p3","name":"Cabin (pollen) filter","cat":"Fluids & filters","note":"Behind the glovebox. Yearly.","rep":true},{"id":"p4","name":"Engine coolant","cat":"Fluids & filters","note":"Toyota Super Long Life Coolant (pink), pre-mixed. Bleed properly.","rep":false},{"id":"p5","name":"Inverter coolant (separate loop)","cat":"Hybrid system","note":"Same pink SLLC, separate reservoir. Ask for it by name.","rep":false},{"id":"p6","name":"Transaxle fluid (e-CVT)","cat":"Fluids & filters","note":"Toyota ATF WS only, ~3.4 L drain and refill.","rep":false},{"id":"p7","name":"Brake fluid","cat":"Brakes","note":"DOT 3/4. Electronic brake system needs maintenance mode before bleeding. Every 2 years.","rep":true},{"id":"p8","name":"Spark plugs (x4)","cat":"Engine","note":"Iridium, OEM spec (Denso/NGK).","rep":false},{"id":"p9","name":"Wiper blades + washer fluid","cat":"Body & electrics","note":"","rep":true},{"id":"p10","name":"A/C service (recharge + leak check)","cat":"Body & electrics","note":"Electric compressor: ND-11 oil only. Hybrid-aware shop.","rep":true},{"id":"p11","name":"Hybrid battery cooling fan + filter clean","cat":"Hybrid system","note":"Intake near the rear seat. Every 1–2 years.","rep":true},{"id":"p13","name":"EGR valve + EGR cooler + intake passages clean","cat":"Engine","note":"Prevents head gasket failure. Every ~100,000–150,000 km.","rep":false},{"id":"p14","name":"Throttle body clean","cat":"Engine","note":"Do together with the EGR job.","rep":false},{"id":"p15","name":"PCV valve","cat":"Engine","note":"","rep":false},{"id":"p16","name":"Brake caliper service (slide pins), esp. rear","cat":"Brakes","note":"Clean and grease yearly, before winter.","rep":true},{"id":"p17","name":"Brake pads / discs","cat":"Brakes","note":"","rep":false},{"id":"p18","name":"Parking brake adjustment","cat":"Brakes","note":"","rep":false},{"id":"p19","name":"Shock absorbers","cat":"Suspension & tyres","note":"","rep":false},{"id":"p20","name":"Bushings, ball joints, sway bar links, tie rod ends","cat":"Suspension & tyres","note":"","rep":false},{"id":"p21","name":"Wheel bearings","cat":"Suspension & tyres","note":"","rep":false},{"id":"p22","name":"Tyres","cat":"Suspension & tyres","note":"Replace if older than ~6 years (DOT code).","rep":false},{"id":"p23","name":"Wheel alignment","cat":"Suspension & tyres","note":"After any suspension work.","rep":false},{"id":"p24","name":"CV boots","cat":"Suspension & tyres","note":"","rep":false},{"id":"p25","name":"Engine mounts","cat":"Engine","note":"","rep":false},{"id":"p26","name":"Exhaust system + heat shields","cat":"Engine","note":"","rep":false},{"id":"p27","name":"Anti-rust underbody treatment","cat":"Body & electrics","note":"Important with salted winter roads.","rep":false},{"id":"p29","name":"Door seals / sunroof drains","cat":"Body & electrics","note":"","rep":false},{"id":"p30","name":"Key fob batteries (CR2032)","cat":"Body & electrics","note":"","rep":false},{"id":"p31","name":"Buy engine oil cap","cat":"Fluids & filters","note":"","rep":false}],"done":[],"odo":{"km":"192000","date":"2026-12-06"},"regular":[{"id":"r1","grp":"Every 10,000 km","name":"Engine oil + oil filter","cat":"Fluids & filters","km":10000,"mo":12,"note":"0W-20, ~4.2 L with filter. The core service."},{"id":"r2","grp":"Every 10,000 km","name":"Tyre rotation","cat":"Suspension & tyres","km":10000,"mo":12,"note":"Swap front/rear for even wear. Easy to do at the seasonal tyre change."},{"id":"r3","grp":"Twice a year","name":"Seasonal tyre swap (summer / winter)","cat":"Suspension & tyres","km":0,"mo":6,"note":"Winter tyres are mandatory in Latvia in winter (Dec–Feb). Check tread and pressures."},{"id":"r4","grp":"Every year","name":"Cabin (pollen) filter","cat":"Fluids & filters","km":20000,"mo":12,"note":"Behind the glovebox."},{"id":"r5","grp":"Every year","name":"Brake caliper service (slide pins), esp. rear","cat":"Brakes","km":20000,"mo":12,"note":"Clean and grease before winter. Hybrids barely use friction brakes, so pins seize."},{"id":"r6","grp":"Every year","name":"Hybrid battery cooling fan + filter clean","cat":"Hybrid system","km":20000,"mo":12,"note":"Intake near the rear seat. A clogged fan overheats the hybrid battery."},{"id":"r7","grp":"Every year","name":"Wiper blades + washer fluid","cat":"Body & electrics","km":0,"mo":12,"note":"Winter washer fluid before frost."},{"id":"r8","grp":"Every year","name":"Anti-rust underbody treatment","cat":"Body & electrics","km":0,"mo":12,"note":"Before winter: salted roads."},{"id":"r9","grp":"Every year","name":"Wheel alignment","cat":"Suspension & tyres","km":20000,"mo":12,"note":"Also after any suspension work or a hard pothole hit."},{"id":"r10","grp":"Every 2–3 years","name":"Engine air filter","cat":"Fluids & filters","km":30000,"mo":24,"note":""},{"id":"r11","grp":"Every 2–3 years","name":"Brake fluid","cat":"Brakes","km":40000,"mo":24,"note":"DOT 3/4. Electronic brake system needs maintenance mode before bleeding."},{"id":"r12","grp":"Every 2–3 years","name":"A/C service (recharge + leak check)","cat":"Body & electrics","km":0,"mo":24,"note":"Electric compressor: ND-11 oil only."},{"id":"r13","grp":"Every 2–3 years","name":"Key fob batteries (CR2032)","cat":"Body & electrics","km":0,"mo":36,"note":""},{"id":"r14","grp":"Long intervals","name":"Transaxle fluid (e-CVT)","cat":"Fluids & filters","km":80000,"mo":0,"note":"Toyota ATF WS only, ~3.4 L. Toyota says lifetime; changing it is cheap insurance."},{"id":"r15","grp":"Long intervals","name":"Engine coolant","cat":"Fluids & filters","km":80000,"mo":60,"note":"Toyota Super Long Life Coolant (pink)."},{"id":"r16","grp":"Long intervals","name":"Inverter coolant (separate loop)","cat":"Hybrid system","km":80000,"mo":60,"note":"Same pink SLLC, separate reservoir."},{"id":"r17","grp":"Long intervals","name":"Spark plugs (x4)","cat":"Engine","km":100000,"mo":0,"note":"Iridium, OEM spec (Denso/NGK)."},{"id":"r18","grp":"Long intervals","name":"EGR valve + EGR cooler + intake passages clean","cat":"Engine","km":100000,"mo":0,"note":"Known weak spot of this engine: prevents head gasket failure."},{"id":"r19","grp":"Long intervals","name":"12V battery replacement","cat":"Body & electrics","km":0,"mo":60,"note":"In the boot. A weak one causes strange no-start (READY) faults."}],"seq":32}</script>
@@ -99,10 +117,11 @@ const ymd=(y,m,d)=>{const t=new Date(y,m,d);return t.getFullYear()+'-'+pad(t.get
 const addMo=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ymd(y,m-1+n,d)};
 const days=(a,b)=>{const p=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
 const every=r=>'Every '+[r.km?(+r.km).toLocaleString('en-GB')+' km':'',r.mo?(r.mo%12===0?(r.mo===12?'year':r.mo/12+' years'):r.mo+' months'):''].filter(Boolean).join(' or ');
+function lastDone(r){return S.done.filter(d=>d.rid===r.id||d.name===r.name).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(+b.km||0)-(+a.km||0))[0]}
 function regStat(r){
-  const last=S.done.filter(d=>d.name===r.name).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(+b.km||0)-(+a.km||0))[0], cur=lastKm(), t=today();
+  const last=lastDone(r), cur=lastKm(), t=today();
   if(!last)return{st:'new',last:null,p:0};
-  const dk=r.km?(+last.km||0)+r.km:null, dd=r.mo&&last.date?addMo(last.date,r.mo):null;
+  const dk=r.km?(+last.km||0)+(+r.km):null, dd=r.mo&&last.date?addMo(last.date,+r.mo):null;
   const rk=dk!=null?dk-cur:null, rd=dd?days(t,dd):null;
   const st=(rk!=null&&rk<=0)||(rd!=null&&rd<=0)?'over':(rk!=null&&rk<=1000)||(rd!=null&&rd<=30)?'soon':'ok';
   const p=Math.max(r.km?(cur-(+last.km||0))/r.km:0,dd?days(last.date,t)/Math.max(1,days(last.date,dd)):0);
@@ -110,18 +129,7 @@ function regStat(r){
   return{st,last,next:[dk!=null?km(dk):'',dd?fd(dd):''].filter(Boolean).join(' or '),left,p:Math.min(1,Math.max(0,p))};
 }
 
-const SPOKE='<path d="M-3.2,-9 L-5.5,-30 Q0,-32.5 5.5,-30 L3.2,-9 Z" fill="url(#rimg)" stroke="#5b6372" stroke-width=".6"/>';
-const WHEEL=(x)=>`<g transform="translate(${x} 196)"><circle r="47" fill="#121418"/><circle r="45" fill="none" stroke="#24272e" stroke-width="3"/><circle r="40" fill="none" stroke="#0b0c0f" stroke-width="2"/><circle r="34" fill="#2a2e36"/><circle r="27" fill="url(#disc)"/><path d="M14,-14 a20 20 0 0 1 6 12 l-7 0 a13 13 0 0 0 -4 -7z" fill="#b3241f"/><circle r="34" fill="none" stroke="url(#rimg)" stroke-width="3.5"/>${[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><g transform="rotate(-7)">${SPOKE}</g><g transform="rotate(7)">${SPOKE}</g></g>`).join('')}<circle r="9.5" fill="url(#rimg)" stroke="#4a515e"/><circle r="4" fill="#20242b"/></g>`;
-const CAR=`<svg class="car" viewBox="20 50 590 210" role="img" aria-label="Line drawing of a CT 200h hatchback, side view"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<g transform="translate(0 216) scale(1 .84) translate(0 -216)">
-<path d="M74 216 Q60 214 58 198 L56 160 Q56 132 62 114 L70 90 Q74 78 94 74 L180 64 Q262 56 322 62 Q352 66 374 82 L438 118 Q502 124 542 134 Q570 142 576 160 L580 192 Q580 212 566 215 L512 216 A58 58 0 0 0 396 216 L198 217 A58 58 0 0 0 82 216"/>
-<path d="M104 106 L114 86 Q132 80 152 78 L160 110 Z M172 111 L164 78 Q218 70 270 68 L274 113 Z M286 113 L284 68 Q320 66 346 72 Q368 82 416 117 Z"/>
-<path d="M64 150 Q300 138 574 150" opacity=".45"/><path d="M168 114 L176 214 M280 116 L284 212" opacity=".6"/>
-<path d="M516 128 Q550 132 574 146 L572 154 Q544 148 518 138 Z"/><path d="M56 116 L100 112 L102 126 L58 132 Z"/>
-<path d="M408 110 Q416 98 432 102 L438 118 Q422 122 410 120 Z"/></g>
-<circle cx="140" cy="208" r="41"/><circle cx="140" cy="208" r="27" opacity=".6"/><circle cx="140" cy="208" r="5" opacity=".6"/>
-<circle cx="454" cy="208" r="41"/><circle cx="454" cy="208" r="27" opacity=".6"/><circle cx="454" cy="208" r="5" opacity=".6"/>
-<path d="M30 249 L600 249" opacity=".3"/></g></svg>`;
+const CAR=`<svg class="car" viewBox="40 55 720 290" role="img" aria-label="Tuned white Lexus CT 200h at night with neon underglow"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".34" stop-color="#eef1f6"/><stop offset=".5" stop-color="#c9d2e0"/><stop offset=".54" stop-color="#ffffff"/><stop offset=".78" stop-color="#d7deea"/><stop offset=".9" stop-color="#9fd8ef"/><stop offset="1" stop-color="#5b6b86"/></linearGradient><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3f63"/><stop offset=".45" stop-color="#111424"/><stop offset="1" stop-color="#05060c"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ff" stop-opacity="0"/><stop offset=".5" stop-color="#bff" stop-opacity=".28"/><stop offset="1" stop-color="#9ff" stop-opacity="0"/></linearGradient><linearGradient id="cv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00e5ff"/><stop offset=".6" stop-color="#3d7bff"/><stop offset="1" stop-color="#c13bff"/></linearGradient><radialGradient id="crim" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfd6e0"/><stop offset=".75" stop-color="#7f8999"/><stop offset="1" stop-color="#e9eef5"/></radialGradient><linearGradient id="chl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8fd8ff"/></linearGradient><linearGradient id="ctl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a6a"/><stop offset="1" stop-color="#a00018"/></linearGradient><linearGradient id="cfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="cm"><rect x="0" y="270" width="800" height="90" fill="url(#cfade)"/></mask><filter id="cblur" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="12"/></filter><filter id="cblur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter><path id="csp" d="M-2.2 -9 L-3.6 -40 Q0 -42 3.6 -40 L2.2 -9Z" fill="url(#crim)" stroke="#4c5566" stroke-width=".5"/><g id="cw"><circle r="50" fill="#0d0f14"/><circle r="48" fill="none" stroke="#23262e" stroke-width="2"/><circle r="43" fill="#1b1f28"/><circle r="42" fill="none" stroke="url(#crim)" stroke-width="4"/><path d="M16 -18a24 24 0 0 1 8 15h-8a16 16 0 0 0 -5 -9z" fill="#ff2d55"/><use href="#csp"/><use href="#csp" transform="rotate(36)"/><use href="#csp" transform="rotate(72)"/><use href="#csp" transform="rotate(108)"/><use href="#csp" transform="rotate(144)"/><use href="#csp" transform="rotate(180)"/><use href="#csp" transform="rotate(216)"/><use href="#csp" transform="rotate(252)"/><use href="#csp" transform="rotate(288)"/><use href="#csp" transform="rotate(324)"/><circle r="11" fill="url(#crim)" stroke="#4c5566"/><circle r="4" fill="#20242d"/><path d="M-30 -28 A41 41 0 0 1 10 -40" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></g><clipPath id="cclip"><path d="M88 262 Q66 258 62 240 L62 216 Q62 204 76 197 Q150 174 278 154 Q338 100 412 74 Q452 64 520 64 Q598 68 650 80 L684 88 Q692 90 688 96 L710 134 Q728 142 731 160 L732 232 Q732 256 712 261 L656 262 A56 56 0 0 0 544 262 L256 262 A56 56 0 0 0 144 262 Z"/></clipPath><g id="cbody"><circle cx="200" cy="226" r="55" fill="#06070b"/><circle cx="600" cy="226" r="55" fill="#06070b"/><path d="M88 262 Q66 258 62 240 L62 216 Q62 204 76 197 Q150 174 278 154 Q338 100 412 74 Q452 64 520 64 Q598 68 650 80 L684 88 Q692 90 688 96 L710 134 Q728 142 731 160 L732 232 Q732 256 712 261 L656 262 A56 56 0 0 0 544 262 L256 262 A56 56 0 0 0 144 262 Z" fill="url(#cb)" stroke="#7f8a9c" stroke-width="1"/><path d="M256 262 L544 262 L546 270 L254 270Z" fill="#151820"/><path d="M62 236 Q64 262 88 264 L144 264 L146 250 L76 250 Q66 246 62 236Z" fill="#151820"/><path d="M56 262 L146 264 L146 268 L60 268Z" fill="#0c0e13"/><path d="M656 264 L714 262 Q732 256 733 238 Q726 250 660 252Z" fill="#151820"/><g clip-path="url(#cclip)"><path d="M150 214 Q300 196 470 176 Q560 166 700 150 L698 160 Q560 176 470 188 Q330 206 156 228Z" fill="url(#cv)" opacity=".9"/><path d="M240 236 Q380 222 520 206 L560 202 L548 210 Q420 226 250 244Z" fill="url(#cv)" opacity=".75"/></g><path d="M294 154 Q346 108 412 84 Q454 74 512 74 L548 75 L552 136 Z" fill="url(#cg)"/><path d="M562 76 Q612 80 646 88 L668 116 Q628 124 566 134Z" fill="url(#cg)"/><path d="M549 75 L562 76 L566 134 L552 136Z" fill="#05060a"/><path d="M314 148 Q354 114 412 90 L448 84 L390 142Z" fill="url(#cr)"/><path d="M598 82 L636 88 L606 124 L580 128Z" fill="url(#cr)" opacity=".7"/><path d="M684 98 L708 134 Q698 136 690 132 L672 104Z" fill="url(#cg)"/><path d="M640 78 Q672 78 696 84 L700 92 Q672 88 646 88Z" fill="#14161d"/><path d="M650 80 L656 92 M684 84 L688 92" stroke="#14161d" stroke-width="3"/><path d="M92 202 Q330 176 726 154" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M92 204 Q330 178 726 156" fill="none" stroke="#8d98aa" stroke-width="1"/><path d="M294 156 Q290 212 300 258 M448 142 L454 258 M566 136 Q572 198 550 258" fill="none" stroke="#8994a6" stroke-width="1.1"/><path d="M400 168 h22 M528 160 h22" stroke="#8994a6" stroke-width="3" stroke-linecap="round"/><path d="M300 154 Q304 138 326 138 L332 150 Q314 158 300 154Z" fill="#eef1f5" stroke="#7f8a9c"/><path d="M66 204 Q72 192 92 186 L176 168 Q150 190 78 206Z" fill="url(#chl)" stroke="#5f7189" stroke-width=".8"/><path d="M82 200 Q118 188 166 172" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M64 218 L78 216 L80 238 L64 240Z" fill="#0c0e13"/><circle cx="72" cy="227" r="5" fill="#dff4ff"/><path d="M698 144 Q720 144 731 154 L732 186 Q714 174 702 156Z" fill="url(#ctl)"/><use href="#cw" x="200" y="226"/><use href="#cw" x="600" y="226"/></g></defs><ellipse cx="400" cy="282" rx="330" ry="18" fill="#00e5ff" opacity=".55" filter="url(#cblur)"/><ellipse cx="400" cy="278" rx="250" ry="6" fill="#7ef3ff" opacity=".9" filter="url(#cblur2)"/><ellipse cx="728" cy="168" rx="10" ry="18" fill="#ff1e3c" opacity=".6" filter="url(#cblur2)"/><g mask="url(#cm)"><use href="#cbody" transform="translate(0 552) scale(1 -1)"/></g><path d="M120 300 h90 M260 312 h140 M470 296 h70 M560 318 h120 M90 330 h60" stroke="#00e5ff" stroke-width="2" opacity=".25" stroke-linecap="round"/><use href="#cbody"/></svg>`;
 const BUY={"Engine oil + oil filter": ["Engine oil 0W-20, 5 L", "Oil filter cartridge (Toyota 04152-YZZA6)", "Drain plug washer (Toyota 90430-12031)"], "Engine air filter": ["Engine air filter for the 1.8 hybrid (2ZR-FXE)"], "Cabin (pollen) filter": ["Cabin filter, activated-carbon type recommended"], "Engine coolant": ["Toyota Super Long Life Coolant, pink, pre-mixed, about 7 L"], "Inverter coolant (separate loop)": ["Toyota Super Long Life Coolant, pink, pre-mixed, about 2 L"], "Transaxle fluid (e-CVT)": ["Toyota ATF WS, 4 L", "Drain and fill plug washers (2)"], "Brake fluid": ["Brake fluid DOT 3 or DOT 4, 1 L"], "Spark plugs (x4)": ["4 iridium spark plugs (e.g. Denso FK16HR-A8)"], "Wiper blades + washer fluid": ["Front wiper blade pair + rear blade (sizes for CT 200h)", "Winter washer fluid"], "A/C service (recharge + leak check)": ["Nothing to buy: the shop supplies refrigerant and ND-11 oil"], "Hybrid battery cooling fan + filter clean": ["Nothing to buy: soft brush and vacuum cleaner"], "12V battery replacement": ["12V AGM battery, vented type for boot mounting, same size and terminal layout as original"], "EGR valve + EGR cooler + intake passages clean": ["EGR valve gasket", "EGR cooler gaskets", "Intake manifold gasket set", "Throttle body gasket", "Throttle/EGR cleaner spray"], "Throttle body clean": ["Throttle body cleaner spray", "Throttle body gasket"], "PCV valve": ["PCV valve + grommet"], "Brake caliper service (slide pins), esp. rear": ["Silicone brake caliper grease", "Brake cleaner spray", "Pad hardware kit (clips/shims), if worn"], "Brake pads / discs": ["Front pads + discs", "Rear pads + discs (if worn)", "Anti-squeal paste"], "Parking brake adjustment": ["Parking brake shoes, only if worn"], "Shock absorbers": ["2 front struts + top mounts", "2 rear shock absorbers", "Bump stops and dust boots"], "Bushings, ball joints, sway bar links, tie rod ends": ["Front sway bar links (pair)", "Parts the inspection shows worn: ball joints, tie rod ends, bushings"], "Wheel bearings": ["Hub bearing assembly, only for a noisy corner"], "Tyres": ["4 tyres in the size on the door sticker (summer or winter set)"], "Wheel alignment": ["Nothing to buy: done by the shop"], "CV boots": ["CV boot kit with grease and clamps, if torn"], "Engine mounts": ["Engine mounts, only if worn"], "Exhaust system + heat shields": ["Exhaust gaskets and heat-shield clamps, if needed"], "Anti-rust underbody treatment": ["Underbody anti-corrosion wax spray", "Cavity wax spray"], "Lights + headlight lenses": ["Replacement bulbs for your headlight type", "Headlight restoration kit"], "Door seals / sunroof drains": ["Silicone spray for rubber seals"], "Key fob batteries (CR2032)": ["2 × CR2032 batteries"], "Tyre rotation": ["Nothing to buy"], "Seasonal tyre swap (summer / winter)": ["Nothing to buy (new valve caps optional)"]};
 const buyList=(n,o)=>((o&&Array.isArray(o.buy))?o.buy:BUY[n])||[];
 const buyHTML=(n,o)=>{const l=buyList(n,o);return l.length?`<div class="buy"><span>To buy</span><ul>${l.map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`:''};
@@ -134,126 +142,485 @@ const rowHTML=r=>`<div class="prow"><label class="pw">Part<input data-k="name" v
   <button type="button" class="btn del prm" aria-label="Remove this part">Remove part</button></div>`;
 const itemsText=d=>Array.isArray(d.items)&&d.items.length?d.items.map(i=>`<div class="pi"><b>${esc(i.name||'Part')}</b>${i.brand||i.pn?` · ${esc([i.brand,i.pn].filter(Boolean).join(' '))}`:''}${+i.qty>1?` ×${esc(i.qty)}`:''}${i.price!==''&&i.price!=null?` · ${esc(eur((+i.price||0)*(+i.qty||1)))}`:''}</div>`).join(''):(esc(d.brand)+(d.part?`<br><small>${esc(d.part)}</small>`:''));
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
-const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="White Lexus CT 200h">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:CAR}</div>`;
+const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:`<div class="stage${C3?' on':''}">${CAR}</div><div class="hint">Drag the car to turn it</div>`}${okPhoto(S.photo)?'<button type="button" class="photo-btn" data-act="rmphoto">Show the 3D car instead</button>':''}</div>`;
+function buildCar3D(THREE,host,model){
+  const W=()=>host.clientWidth||600,H=()=>host.clientHeight||300;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,W()/H(),.1,100);
+  // studio environment (softboxes) for reflections
+  const env=new THREE.Scene();env.background=new THREE.Color(0x2a2d33);
+  const panel=(i,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1).multiplyScalar(i)}));m.position.set(x,y,z);env.add(m)};
+  panel(6,0,7,0,8,.1,3);panel(2.5,-8,3,0,.1,3,9);panel(2.5,8,3,2,.1,3,6);panel(1.6,0,2.5,9,10,2,.1);panel(1.2,0,2,-9,10,2,.1);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshBasicMaterial({color:0x3a3d44}));fl.rotation.x=-Math.PI/2;env.add(fl);
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(env,.04).texture;pm.dispose();
+  const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+  // smooth curve through control points (x descending or ascending), monotone cubic
+  const curve=pts=>{pts=[...pts].sort((a,b)=>a[0]-b[0]);const n=pts.length,m=[];
+    for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];m.push((b[1]-a[1])/(b[0]-a[0]))}
+    return x=>{if(x<=pts[0][0])return pts[0][1];if(x>=pts[n-1][0])return pts[n-1][1];let i=0;while(pts[i+1][0]<x)i++;
+      const[x0,y0]=pts[i],[x1,y1]=pts[i+1],h=x1-x0,t=(x-x0)/h,t2=t*t,t3=t2*t;
+      return(2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*y1+(t3-t2)*h*m[i+1]}};
+  const L2=2.165,FA=1.29,RA=-1.31,AR=.375;
+  const topC=curve([[2.165,.6],[2.12,.68],[2.0,.735],[1.6,.795],[1.0,.86],[.62,.9],[.3,1.06],[0,1.22],[-.25,1.355],[-.6,1.425],[-1.0,1.42],[-1.4,1.385],[-1.52,1.34],[-1.7,1.2],[-1.88,1.06],[-1.99,.99],[-2.1,.95],[-2.165,.86]]);
+  const beltC=curve([[2.165,.6],[2.12,.68],[2.0,.73],[1.6,.785],[1.0,.85],[.62,.885],[0,.915],[-.8,.955],[-1.4,.985],[-1.8,.98],[-2.0,.955],[-2.1,.93],[-2.165,.86]]);
+  const botC=curve([[2.165,.36],[2.1,.27],[1.95,.21],[1.7,.185],[0,.17],[-1.8,.19],[-2.0,.23],[-2.12,.3],[-2.165,.38]]);
+  const yb=x=>{let y=botC(x);for(const a of [FA,RA]){const d=x-a;if(Math.abs(d)<AR)y=Math.max(y,.335+Math.sqrt(AR*AR-d*d))}return y};
+  const Wx=x=>{const u=Math.min(1,Math.abs(x)/L2);return .885*Math.pow(1-Math.pow(u,5.5),1/5.5)*(1-.07*sm((x-1.45)/.7))*(1-.03*sm((-x-1.7)/.46))};
+  // half cross-section at x: [z,y,seg] from bottom centre to top centre
+  const section=x=>{const w=Wx(x),b=yb(x),top=Math.max(topC(x),beltC(x)),belt=Math.min(beltC(x),top),g=top-belt,rb=Math.min(.07,w*.5),P=[];
+    for(let k=0;k<4;k++)P.push([(w-rb)*k/4,b,0]);
+    for(let k=0;k<=4;k++){const a=-Math.PI/2+k/4*Math.PI/2;P.push([w-rb+rb*Math.cos(a)*.98,b+rb+rb*Math.sin(a),1])}
+    const y0=b+rb,y1=belt-.015,ym=(y0+y1)/2,hh=Math.max(.01,(y1-y0)/2);
+    for(let k=1;k<=26;k++){const y=y0+(y1-y0)*k/26,q=(y-ym)/hh;P.push([w*(1-.045*q*q-.03*sm(-q*2-1)),y,2])}
+    const zs=P[P.length-1][0],wc=zs-.045;
+    P.push([zs-.012,belt+.004,3]);P.push([wc,belt+.012,3]);
+    const ye=top-Math.min(.075,g*.28),wt=Math.max(.05,wc-(ye-belt-.012)*.42);
+    for(let k=1;k<=16;k++){const t=k/16;P.push([wc+(wt-wc)*t,belt+.012+(ye-belt-.012)*t,4])}
+    for(let k=1;k<=18;k++){const a=k/18*Math.PI/2;P.push([wt*Math.cos(a),ye+(top-ye)*Math.sin(a)+.02*sm(1-Math.cos(a))*Math.min(1,w/.6)*(g<.05?1:.4),5])}
+    P[P.length-1][0]=0;return{P,w,b,top,belt,g,ye,wt}};
+  // materials
+  const paint=new THREE.MeshPhysicalMaterial({color:0xf3f3f1,roughness:.32,metalness:0,clearcoat:1,clearcoatRoughness:.06});
+  const glass=new THREE.MeshPhysicalMaterial({color:0x10141b,roughness:.04,metalness:.1,clearcoat:1,clearcoatRoughness:0});
+  const trim=new THREE.MeshStandardMaterial({color:0x15171b,roughness:.45,metalness:.2});
+  const plastic=new THREE.MeshStandardMaterial({color:0x22252a,roughness:.75});
+  const gap=new THREE.MeshStandardMaterial({color:0x9a9ea6,roughness:.5});
+  const head=new THREE.MeshPhysicalMaterial({color:0xe6eef7,roughness:.05,metalness:.6,clearcoat:1,emissive:0x8fb6ff,emissiveIntensity:.25});
+  const tail=new THREE.MeshPhysicalMaterial({color:0x8a0b12,roughness:.08,clearcoat:1,emissive:0x5a0008,emissiveIntensity:.6});
+  const chrome=new THREE.MeshStandardMaterial({color:0xe8ecf0,metalness:1,roughness:.12});
+  const MATS=[paint,glass,trim,plastic,gap,head,tail,chrome];
+  const xA=y=>.62-(y-.9)/(1.36-.9)*.86; // A-pillar line (front edge of glass) by height
+  const matOf=(x,seg,y,z,s)=>{const az=Math.abs(z),rel=az/Math.max(.01,s.w);
+    if(x>1.74&&y>.62&&y<.77&&rel>.42&&x<2.14)return 5;            // headlights
+    if(x<-1.9&&y>.79&&y<.97&&rel>.38)return 6;                        // tail lamps
+    if(x>2.0&&y>.3&&y<.6&&az<.24+(.6-y)*.75)return 2;                          // grille
+    if(x>1.98&&y<.25)return 3;if(x<-1.98&&y<.34)return 3;               // bumpers' lower plastic
+    if(seg===2&&y<.27&&x<1.6&&x>-1.75)return 3;                        // sills
+    if(seg===4||seg===5){
+      if(s.g<.08)return 0;
+      if(seg===5&&x<.6&&x>-.25&&rel<.95)return y>xA(0)?1:1;           // windscreen
+      if(seg===5&&x<-1.5&&x>-1.97&&rel<.9)return 1;                     // rear hatch glass
+      if(seg===5&&x<-1.4&&x>-1.52)return 2;                             // spoiler lip
+      if(seg===4){const lo=s.belt+.03,hi=s.ye-.012;
+        if(y>lo&&y<hi&&x<xA(y)-.02&&x>-1.62+(y-.95)*.5){if(x>-.42&&x<-.33)return 2;return 1}
+        if(y>lo-.02&&y<hi+.015&&x<xA(y)+.01&&x>-1.66+(y-.95)*.5)return 2}
+      if(seg===5&&rel>.95&&x<.6&&x>-.25)return 2;
+    }
+    if(seg===2&&(Math.abs(x-.6)<.008||Math.abs(x+.37)<.008||Math.abs(x+1.33)<.008)&&y>.3)return 4; // door gaps
+    return 0};
+  // body grid
+  const NX=440,xs=[];for(let i=0;i<=NX;i++){const t=i/NX;xs.push(-L2*Math.cos(Math.PI*t)*.5+(-L2+2*L2*t)*.5)}
+  for(const d of [.6,-.37,-1.33])xs.push(d-.008,d+.008);for(let k=0;k<60;k++){const r=k/60*.985,u=Math.pow(1-Math.pow(r,5.5),1/5.5)*L2;xs.push(u,-u)}xs.sort((a,b)=>a-b);
+  const rings=xs.map(x=>{const s=section(x);const half=s.P;const full=half.concat(half.slice(1,-1).reverse().map(p=>[-p[0],p[1],p[2]]));full.push(half[0]);return{x,s,full}});
+  const pos=[],M=rings[0].full.length;
+  for(const r of rings)for(const p of r.full)pos.push(r.x,p[1],p[0]);
+  const groups=MATS.map(()=>[]);
+  for(let i=0;i<rings.length-1;i++)for(let j=0;j<M-1;j++){
+    const a=i*M+j,b=a+M,c=a+1,d=b+1,p=rings[i].full[j],q=rings[i].full[j+1],xm=(rings[i].x+rings[i+1].x)/2;
+    const k=matOf(xm,Math.max(p[2],q[2]),(p[1]+q[1])/2,(p[0]+q[0])/2,rings[i].s);groups[k].push(a,b,c,c,b,d)}
+  const g=new THREE.BufferGeometry(),idx=[];g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  groups.forEach((arr,k)=>{if(arr.length){g.addGroup(idx.length,arr.length,k);for(const v of arr)idx.push(v)}});g.setIndex(idx);g.computeVertexNormals();
+  const car=new THREE.Group();scene.add(car);if(model){car.visible=false;scene.add(model)}
+  const body=new THREE.Mesh(g,MATS);body.castShadow=true;body.receiveShadow=true;car.add(body);
+  // wheel wells
+  for(const a of [FA,RA]){const wl=new THREE.Mesh(new THREE.CylinderGeometry(AR-.005,AR-.005,1.62,40),new THREE.MeshStandardMaterial({color:0x050506,roughness:1}));wl.rotation.x=Math.PI/2;wl.position.set(a,.335,0);car.add(wl)}
+  // wheels
+  const lathe=(pts,mat,seg=64)=>{const m=new THREE.Mesh(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg),mat);m.rotation.x=Math.PI/2;return m};
+  const tyreM=new THREE.MeshStandardMaterial({color:0x121316,roughness:.9});
+  const rimM=new THREE.MeshStandardMaterial({color:0xe2e6ec,metalness:.95,roughness:.18});
+  const darkM=new THREE.MeshStandardMaterial({color:0x2b2e34,metalness:.6,roughness:.5});
+  const spokeShape=(()=>{const s=new THREE.Shape();s.moveTo(-.018,.055);s.lineTo(-.028,.2);s.quadraticCurveTo(0,.207,.028,.2);s.lineTo(.018,.055);s.quadraticCurveTo(0,.05,-.018,.055);return s})();
+  const wheel=()=>{const w=new THREE.Group();
+    w.add(lathe([[.212,-.092],[.24,-.1],[.272,-.104],[.3,-.098],[.313,-.078],[.316,-.04],[.316,.04],[.313,.078],[.3,.098],[.272,.104],[.24,.1],[.212,.092]],tyreM));
+    w.add(lathe([[.2,.09],[.214,.095],[.216,.083],[.205,.072],[.19,.03],[.19,-.08]],rimM));
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.165,.165,.025,40),new THREE.MeshStandardMaterial({color:0x6b6f76,metalness:.8,roughness:.45}));disc.rotation.x=Math.PI/2;disc.position.z=-.02;w.add(disc);
+    const cal=new THREE.Mesh(new THREE.BoxGeometry(.09,.13,.06),darkM);cal.position.set(.12,.08,.0);cal.rotation.z=-.6;w.add(cal);
+    const sg=new THREE.ExtrudeGeometry(spokeShape,{depth:.025,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:2});
+    for(let i=0;i<10;i++){const sp=new THREE.Mesh(sg,rimM);sp.rotation.z=i*Math.PI/5+(i%2?.12:-.12)*0;const k=Math.floor(i/2),o=(i%2?1:-1)*.16;sp.rotation.z=k*Math.PI*2/5+o;sp.position.z=.055;w.add(sp)}
+    w.add(lathe([[0,.1],[.045,.098],[.065,.085],[.07,.06],[.06,.05]],rimM,40));
+    const cap=new THREE.Mesh(new THREE.CircleGeometry(.03,32),darkM);cap.position.z=.101;w.add(cap);
+    w.traverse(o=>{o.castShadow=true});return w};
+  for(const a of [FA,RA])for(const sgn of [1,-1]){const w=wheel();w.position.set(a,.316,sgn*.755);if(sgn<0)w.rotation.y=Math.PI;car.add(w)}
+  // mirrors, handles
+  for(const sgn of [1,-1]){
+    const mh=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),paint);mh.scale.set(.09,.055,.075);mh.position.set(.47,.97,sgn*.86);mh.castShadow=true;car.add(mh);
+    const mg=new THREE.Mesh(new THREE.SphereGeometry(1,24,16),trim);mg.scale.set(.02,.045,.065);mg.position.set(.395,.97,sgn*.865);car.add(mg);
+    const st=new THREE.Mesh(new THREE.BoxGeometry(.09,.03,.08),trim);st.position.set(.5,.95,sgn*.8);car.add(st);
+    for(const hx of [-.05,-1.0]){const hd=new THREE.Mesh(new THREE.CapsuleGeometry(.012,.09,4,8),chrome);hd.rotation.z=Math.PI/2;const s=section(hx);hd.position.set(hx,.865,sgn*(Wx(hx)*.955+.005));car.add(hd)}
+  }
+  // grille surround + badge
+  const badge=new THREE.Mesh(new THREE.TorusGeometry(.045,.006,8,32),chrome);badge.scale.set(1,.7,1);badge.rotation.y=Math.PI/2;badge.position.set(2.17,.6,0);car.add(badge);
+  // floor + shadows
+  const fc=document.createElement('canvas');fc.width=fc.height=256;const fx=fc.getContext('2d'),fg=fx.createRadialGradient(128,128,0,128,128,128);
+  fg.addColorStop(0,'rgba(120,124,132,.75)');fg.addColorStop(.45,'rgba(80,84,92,.3)');fg.addColorStop(1,'rgba(60,63,70,0)');fx.fillStyle=fg;fx.fillRect(0,0,256,256);
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(fc),transparent:true,depthWrite:false}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(3.6,48),new THREE.ShadowMaterial({opacity:.45}));sh.rotation.x=-Math.PI/2;sh.position.y=.001;sh.receiveShadow=true;scene.add(sh);
+  const cc=document.createElement('canvas');cc.width=cc.height=128;const cx=cc.getContext('2d'),cg=cx.createRadialGradient(64,64,0,64,64,64);cg.addColorStop(0,'rgba(0,0,0,.85)');cg.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=cg;cx.fillRect(0,0,128,128);
+  const ao=new THREE.Mesh(new THREE.PlaneGeometry(5,2.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cc),transparent:true,depthWrite:false}));ao.rotation.x=-Math.PI/2;ao.position.y=.002;scene.add(ao);
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(2,9,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.radius=6;Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});key.shadow.bias=-.0005;key.shadow.normalBias=.02;scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x30333a,.6));
+  let yaw=.75,vel=0,drag=false,lx=0,last=performance.now(),auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0,visible=true;
+  const place=()=>{const r=6.2;cam.position.set(Math.sin(yaw)*r,1.45,Math.cos(yaw)*r);cam.lookAt(0,.72,0)};
+  const frame=t=>{raf=requestAnimationFrame(frame);const dt=Math.min(.05,(t-last)/1000);last=t;if(!visible)return;
+    if(!drag){if(Math.abs(vel)>.0001){yaw+=vel;vel*=.94}else if(auto)yaw+=dt*.15}
+    place();renderer.render(scene,cam)};
+  const resize=()=>{renderer.setSize(W(),H());cam.aspect=W()/H();cam.fov=cam.aspect<1.6?36:28;cam.updateProjectionMatrix()};
+  const el=renderer.domElement;el.style.cssText='display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab';
+  el.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;vel=0;el.setPointerCapture(e.pointerId);el.style.cursor='grabbing'});
+  el.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-lx)/180;yaw-=d;vel=-d*.5;lx=e.clientX});
+  const up=()=>{drag=false;el.style.cursor='grab'};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting&&!document.hidden});io.observe(el);
+  document.addEventListener('visibilitychange',()=>{visible=!document.hidden});
+  const ro=new ResizeObserver(()=>resize());let seen=null;
+  return {el,attach(h){if(seen!==h){ro.disconnect();host=seen=h;ro.observe(h)}h.appendChild(el);resize();if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}},setYaw(v){yaw=v}};
+}
+function styleCar(THREE,root){
+  const P=(o)=>new THREE.MeshPhysicalMaterial(o),S=(o)=>new THREE.MeshStandardMaterial(o);
+  const M={
+    paint:P({color:0xf4f4f2,roughness:.3,metalness:0,clearcoat:1,clearcoatRoughness:.05}),
+    trim:S({color:0x2a2c30,roughness:.4,metalness:.5}),
+    rim:S({color:0xc8ccd2,roughness:.22,metalness:.95}),
+    chrome:S({color:0xeef1f4,roughness:.08,metalness:1}),
+    black:P({color:0x050505,roughness:.15,clearcoat:1}),
+    glass:P({color:0x0b0f15,roughness:.02,metalness:0,transparent:true,opacity:.55,depthWrite:false}),
+    lens:P({color:0xffffff,roughness:0,metalness:0,transmission:0,transparent:true,opacity:.18,depthWrite:false}),
+    lamp:S({color:0xe9eef4,roughness:.1,metalness:.9,emissive:0xdbe8ff,emissiveIntensity:.25}),
+    amber:S({color:0xf0a040,roughness:.2,metalness:.3,transparent:true,opacity:.8}),
+    red:P({color:0x9a0a12,roughness:.1,clearcoat:1,emissive:0x400006,emissiveIntensity:.5}),
+    tyre:S({color:0x151618,roughness:.92}),
+    interior:S({color:0x2c2c2e,roughness:.85}),
+    mech:S({color:0x3a3c40,roughness:.6,metalness:.4})};
+  const pick=(n,inWheel)=>{
+    if(/^lexkovl_body$/.test(n))return M.paint;
+    if(/^etk800$/.test(n))return inWheel?M.rim:M.trim;
+    if(/sunburst|badges|mirror|vivace_logo|fara3/.test(n))return M.chrome;
+    if(/pribor/.test(n))return M.trim;
+    if(/blackgl/.test(n))return M.black;
+    if(/^vivace_glass$/.test(n))return M.glass;
+    if(/glass123/.test(n))return M.lens;
+    if(/highlight/.test(n))return M.red;
+    if(/headlight|runninglight|foglight/.test(n))return M.lamp;
+    if(/signal/.test(n))return M.amber;
+    if(/taillight|brake|reverselight/.test(n))return M.red;
+    if(/tire/.test(n))return M.tyre;
+    if(/koja|carpet|interior|speakers|dash|belt|seat|etk800_gauges|vehicle_detail|vehicle_mesh/.test(n))return M.interior;
+    if(/mechanical|vivace$|engine|EV|rally/.test(n))return M.mech;
+    return null};
+  root.traverse(o=>{if(!o.isMesh)return;let w=false,p=o;while(p){if(/^W-?\d/.test(p.name)){w=true;break}p=p.parent}
+    const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=false});
+  return M}
+// Real car model (car-model.txt beside this page: the GLB as base64, since artifacts only serve text and media types): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
+async function loadModel(THREE){
+  const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
+  const r=await fetch('car-model.txt');if(!r.ok)throw new Error('no model');
+  const b64=atob((await r.text()).trim()),buf=new Uint8Array(b64.length);for(let i=0;i<b64.length;i++)buf[i]=b64.charCodeAt(i);
+  const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(buf.buffer,'');
+  const m=g.scene;styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(m),w=new THREE.Group();m.position.set(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);w.add(m);return w}
+let C3=null;
+function mount3d(){const st=root.querySelector('.stage');if(st&&C3){st.classList.add('on');C3.attach(st)}}
+async function load3d(){
+  try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
+    const THREE=await import('three');let model=null;
+    try{model=await loadModel(THREE)}catch(e){model=null}
+    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body,model);mount3d()}catch(e){C3=null}
+}
+let q='';
 function regHTML(){
   const cur=lastKm(), G=[...new Set(S.regular.map(r=>r.grp))];
   return `<form class="odo" id="odo"><div><b>Current odometer</b><span>${S.odo.date?'Updated '+esc(fd(S.odo.date)):'Enter it so due dates are right'}</span></div><input type="number" min="0" inputmode="numeric" id="odo-km" value="${esc(cur||'')}" placeholder="e.g. 185000" aria-label="Current odometer in km"><button class="btn pri">Update</button></form>
-  ${G.map(g=>`<div class="grp"><h2>${esc(g)}</h2>${S.regular.filter(r=>r.grp===g).map(r=>{const s=regStat(r);return `<div class="reg ${s.st}"><div class="t"><div class="row"><b>${esc(r.name)}</b><span class="pill ${s.st}">${s.st==='over'?'Due now':s.st==='soon'?'Due soon':s.st==='new'?'Not logged yet':'OK'}</span></div>
+  ${G.map(g=>`<div class="grp"><h2>${esc(g)}</h2>${S.regular.filter(r=>r.grp===g).map(r=>{const s=regStat(r);return `<div class="reg ${s.st}"><div class="t" role="button" tabindex="0" data-act="regedit" data-id="${esc(r.id)}" aria-label="Edit ${esc(r.name)}"><div class="row"><b>${esc(r.name)}</b><span class="pill ${s.st}">${s.st==='over'?'Due now':s.st==='soon'?'Due soon':s.st==='new'?'Not logged yet':'OK'}</span></div>
   <small>${esc(every(r))}${r.note?' · '+esc(r.note):''}</small>
   <div class="meta">${s.last?`<span>Last: ${esc(fd(s.last.date))} · ${esc(km(s.last.km))}</span><span>Next: ${esc(s.next)}</span><span class="lft">${esc(s.left)}</span>`:'<span>Not recorded yet. Press Done ✓ after you do it.</span>'}</div>
-  ${buyHTML(r.name)}${s.last?`<div class="bar"><i style="width:${(s.p*100).toFixed(0)}%"></i></div>`:''}</div><button class="btn ok" data-act="regdone" data-id="${esc(r.id)}">Done ✓</button></div>`}).join('')}</div>`).join('')}`;
+  ${buyHTML(r.name,r)}${s.last?`<div class="bar"><i style="width:${(s.p*100).toFixed(0)}%"></i></div>`:''}</div><button class="btn ok" data-act="regdone" data-id="${esc(r.id)}">Done ✓</button></div>`}).join('')}</div>`).join('')}
+  <button class="btn addreg" data-act="regadd">+ Add regular job</button>`;
+}
+const rowText=d=>[d.name,d.cat,d.shop,d.comment,d.date,fd(d.date),...(Array.isArray(d.items)?d.items.flatMap(i=>[i.name,i.brand,i.pn]):[d.brand,d.part])].filter(Boolean).join(' ').toLowerCase();
+function doneHTML(done){
+  if(!done.length)return '<div class="empty">No works done yet. Press “Done ✓” on a planned work.</div>';
+  const yrs={};done.forEach(d=>{const y=(d.date||'').slice(0,4)||'No date';yrs[y]=(yrs[y]||0)+tot(d)});
+  const L=['Date','Odometer','Work','Parts used','Parts cost','Labour','Total','Workshop / notes',''];
+  const td=(i,v,c)=>`<td${c?` class="${c}"`:''} data-l="${L[i]}">${v}</td>`;
+  return `${costsHTML(done,Object.keys(yrs).sort().reverse())}
+  <div class="dbar"><input type="search" id="q" value="${esc(q)}" placeholder="Search work, part, shop, notes…" aria-label="Search done works"><span id="qtot" role="status"></span></div>
+  <table class="stack"><thead><tr>${L.map((l,i)=>`<th${[1,4,5,6].includes(i)?' class="r"':''}>${l}</th>`).join('')}</tr></thead><tbody>${done.map(d=>`<tr data-s="${esc(rowText(d))}" data-t="${tot(d)}">${td(0,`<span class="stamp">✓ ${esc(fd(d.date))}</span>`)}${td(1,esc(km(d.km)),'r')}${td(2,`<b>${esc(d.name)}</b>`)}${td(3,itemsText(d))}${td(4,d.parts!==''&&d.parts!=null?esc(eur(d.parts)):'','r')}${td(5,d.labour!==''&&d.labour!=null?esc(eur(d.labour)):'','r')}${td(6,`<b>${esc(eur(tot(d)))}</b>`,'r')}${td(7,esc(d.shop)+(d.comment?`<br><small>${esc(d.comment)}</small>`:''))}<td><button class="btn" data-act="editdone" data-id="${esc(d.id)}" aria-label="Edit ${esc(d.name)}, ${esc(fd(d.date))}">Edit</button></td></tr>`).join('')}</tbody></table>
+  <div class="empty" id="qnone" hidden>No done works match your search.</div>`;
+}
+let cy='';
+function costsHTML(done,years){
+  if(cy&&!years.includes(cy))cy='';
+  const list=done.filter(d=>!cy||(d.date||'').startsWith(cy)),total=list.reduce((a,d)=>a+tot(d),0);
+  if(!done.some(d=>tot(d)>0))return '';
+  const by={};list.forEach(d=>{const c=d.cat&&COL[d.cat]?d.cat:'Other',o=by[c]=by[c]||{c,t:0,p:0,l:0,n:0};o.t+=tot(d);o.p+=+d.parts||0;o.l+=+d.labour||0;o.n++});
+  const rows=Object.values(by).filter(o=>o.t>0).sort((a,b)=>b.t-a.t),max=Math.max(1,...rows.map(o=>o.t));
+  const yb=y=>`<button type="button" data-cy="${esc(y)}" aria-pressed="${cy===y}">${y?esc(y):'All years'}</button>`;
+  return `<section class="costs" aria-labelledby="ch-t"><div class="ch-h"><h2 id="ch-t">Where the money went</h2>${years.length>1?`<div class="seg" role="group" aria-label="Show year">${yb('')}${years.filter(y=>/^\d{4}$/.test(y)).map(yb).join('')}</div>`:''}</div>
+  <p class="ch-sub">${esc(eur(total))} on ${list.length} ${list.length===1?'work':'works'}${cy?' in '+esc(cy):''}, by category</p>
+  ${rows.length?`<div role="list">${rows.map(o=>{const pc=total?Math.round(100*o.t/total):0;return `<div class="cb" role="listitem" tabindex="0" data-tip="${esc(`<b>${esc(o.c)}</b><br>${esc(eur(o.t))} · ${pc}% of spend<br>${o.n} ${o.n===1?'work':'works'}${o.p||o.l?` · parts ${esc(eur(o.p))}, labour ${esc(eur(o.l))}`:''}`)}" aria-label="${esc(o.c)}: ${esc(eur(o.t))}, ${pc}% of spend, ${o.n} works"><span class="cl"><span class="dot" style="background:${COL[o.c]||'#8a94a6'}"></span>${esc(o.c)}</span><span class="ct"><i style="width:calc((100% - 6em) * ${(o.t/max).toFixed(4)})"></i><b>${esc(eur(o.t))}</b></span></div>`}).join('')}</div>`:'<p class="ch-sub">No costs logged for this year.</p>'}</section>`;
+}
+function filterDone(){
+  const box=document.getElementById('q');if(!box)return;q=box.value;const w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0,sum=0,all=0;
+  root.querySelectorAll('tr[data-s]').forEach(tr=>{all++;const hit=w.every(x=>tr.dataset.s.includes(x));tr.hidden=!hit;if(hit){n++;sum+=+tr.dataset.t||0}});
+  document.getElementById('qtot').textContent=w.length?`${n} of ${all} · ${eur(sum)}`:'';document.getElementById('qnone').hidden=n>0;
 }
 function render(){
+  if(gate()){root.innerHTML=gateHTML();mount3d();return}
   const spent=S.done.reduce((a,d)=>a+tot(d),0), lk=lastKm();
   const groups=CATS.map(c=>[c,S.planned.filter(p=>p.cat===c)]).filter(g=>g[1].length);
   const done=[...S.done].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(+b.km||0)-(+a.km||0));
-  const dueN=S.regular.filter(r=>['over','soon'].includes(regStat(r).st)).length,doneN=new Set(S.done.map(d=>d.name)).size, pct=Math.round(100*doneN/Math.max(1,doneN+S.planned.filter(p=>!S.done.some(d=>d.name===p.name)).length)), C=2*Math.PI*30;
-  root.innerHTML=`<div class="hero"><div class="in"><div><h1>Lexus CT 200h</h1><p>2011 · 1.8 Hybrid · White · Service log</p>
+  const dueN=S.regular.filter(r=>['over','soon'].includes(regStat(r).st)).length;
+  const T=(id,label)=>`<button class="tab" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="panel" aria-selected="${tab===id}" tabindex="${tab===id?0:-1}">${label}</button>`;
+  root.innerHTML=`<div class="hero"><div class="in"><div><p class="kick">Service log</p><h1>Lexus CT 200h</h1><p>2011 · 1.8 Hybrid · White</p>
    </div>
    ${carPic()}</div>
   <div class="stats">
    <div class="stat"><div class="num">${eur(spent)}</div><span>Total spent</span></div>
    <div class="stat"><div class="num">${S.done.length}</div><span>Works done</span></div>
    <div class="stat"><div class="num">${lk?esc(km(lk)):'—'}</div><span>Last odometer</span></div>
-   <div class="stat"><div class="num">${S.planned.length}</div><span>Planned</span></div></div></div>
+   <div class="stat${dueN?' warn':''}"><div class="num">${dueN}</div><span>Regular jobs due</span></div></div></div>
   <div class="wrap">
-  <div class="ro" id="ro">This view can't save changes.</div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="planned" aria-selected="${tab==='planned'}">Planned (${S.planned.length})</button><button class="tab" role="tab" data-tab="regular" aria-selected="${tab==='regular'}">Regular service${dueN?` <span class="badge">${dueN} due</span>`:''}</button><button class="tab" role="tab" data-tab="done" aria-selected="${tab==='done'}">Done (${S.done.length})</button><span class="sp"></span><button class="btn pri" data-act="add">+ Add work</button></div>
-  ${tab==='planned'?(groups.length?groups.map(([c,items])=>`<div class="grp"><h2><span class="dot" style="background:${COL[c]}"></span>${esc(c)}</h2>${items.map(p=>`<div class="item" style="--c:${COL[c]}"><div class="t" data-act="edit" data-id="${esc(p.id)}"><b>${esc(p.name)}</b>${p.rep?'<span class="rep">↻ recurring</span>':''}${p.note?`<small>${esc(p.note)}</small>`:''}${buyHTML(p.name,p)}</div><button class="btn ok" data-act="done" data-id="${esc(p.id)}">Done ✓</button></div>`).join('')}</div>`).join(''):'<div class="empty">Nothing planned. Add a work with “+ Add work”.</div>')
-  :tab==='regular'?regHTML()
-  :(done.length?`<table class="stack"><thead><tr><th>Date</th><th class="r">Odometer</th><th>Work</th><th>Parts</th><th class="r">Parts</th><th class="r">Labour</th><th class="r">Total</th><th>Workshop / notes</th><th></th></tr></thead><tbody>${done.map(d=>`<tr><td><span class="stamp">✓ ${esc(fd(d.date))}</span></td><td class="r">${esc(km(d.km))}</td><td><b>${esc(d.name)}</b></td><td>${itemsText(d)}</td><td class="r">${d.parts!==''?esc(eur(d.parts)):''}</td><td class="r">${d.labour!==''?esc(eur(d.labour)):''}</td><td class="r"><b>${esc(eur(tot(d)))}</b></td><td>${esc(d.shop)}${d.comment?`<br><small>${esc(d.comment)}</small>`:''}</td><td><button class="btn" data-act="editdone" data-id="${esc(d.id)}">Edit</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No works done yet. Press “Done ✓” on a planned work.</div>')}
+  <div class="ro" id="ro">This view can't save changes. Use “Download backup” below to keep your edits.</div>
+  <div class="tabs" role="tablist" aria-label="Service log sections">${T('planned',`Planned (${S.planned.length})`)}${T('regular',`Regular service${dueN?` <span class="badge">${dueN} due</span>`:''}`)}${T('done',`Done (${S.done.length})`)}<span class="sp"></span><button class="btn pri" data-act="add">+ Add work</button></div>
+  <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}">
+  ${tab==='planned'?(groups.length?groups.map(([c,items])=>`<div class="grp"><h2><span class="dot" style="background:${COL[c]}"></span>${esc(c)}</h2>${items.map(p=>`<div class="item" style="--c:${COL[c]}"><div class="t" role="button" tabindex="0" data-act="edit" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}"><b>${esc(p.name)}</b>${p.rep?'<span class="rep">↻ recurring</span>':''}${p.note?`<small>${esc(p.note)}</small>`:''}${buyHTML(p.name,p)}</div><button class="btn ok" data-act="done" data-id="${esc(p.id)}">Done ✓</button></div>`).join('')}</div>`).join(''):'<div class="empty">Nothing planned. Add a work with “+ Add work”.</div>')
+  :tab==='regular'?regHTML():doneHTML(done)}
+  </div>
+  <section class="data" aria-label="Backup"><div><b>Your data</b><small>Keep a copy of the whole log, restore it, or open your history in a spreadsheet.</small></div>
+   <button class="btn" data-act="exp-json">Download backup</button><button class="btn" data-act="exp-csv"${S.done.length?'':' disabled'}>Export done works (CSV)</button><label class="btn">Restore backup<input type="file" id="imp" class="vh" accept=".json,application/json"></label></section>${acctHTML()}
   </div>`;
   if(ro)document.getElementById('ro').style.display='block';
+  if(tab==='done')filterDone();
+  mount3d();
 }
 
 const ov=document.createElement('div');ov.className='ov';document.body.appendChild(ov);
-const toast=document.createElement('div');toast.className='toast';document.body.appendChild(toast);
-function close(){ov.classList.remove('on');ov.innerHTML=''}
-ov.addEventListener('click',e=>{if(e.target===ov)close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+let tt;function say(m,ms){clearTimeout(tt);toast.textContent=m;toast.style.display='block';if(ms)tt=setTimeout(()=>toast.style.display='none',ms)}
+let lastFocus=null,dirty=false;
+function openDlg(html){
+  lastFocus=document.activeElement;ov.innerHTML=html;ov.classList.add('on');dirty=false;
+  const f=ov.querySelector('form');f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-labelledby','dlg-t');
+  f.addEventListener('input',()=>{dirty=true});
+  const first=f.querySelector('input:not([type=hidden]),select,textarea,button');if(first)first.focus();
+}
+function close(){if(!ov.classList.contains('on'))return;ov.classList.remove('on');ov.innerHTML='';if(lastFocus&&lastFocus.isConnected)lastFocus.focus();lastFocus=null;if(pend){pend=false;render()}}
+ov.addEventListener('click',e=>{if(e.target!==ov)return;if(dirty)say('You have unsaved changes: press Cancel to discard them.',3000);else close()});
+document.addEventListener('keydown',e=>{
+  if(!ov.classList.contains('on'))return;
+  if(e.key==='Escape'){close();return}
+  if(e.key==='Tab'){const f=[...ov.querySelectorAll('input,select,textarea,button')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
 const val=id=>document.getElementById(id).value.trim();
+const sure=(b,label,fn)=>{b.onclick=()=>{if(b.dataset.sure)fn();else{b.dataset.sure=1;b.textContent=label}}};
 
 function doneForm(src,isEdit,isReg){
   const d=isEdit?src:{date:today(),km:lastKm()||'',labour:'',shop:'',comment:''};
   let rows=isEdit?(Array.isArray(d.items)?d.items:((d.brand||d.part||d.parts)?[{name:'',brand:d.brand||'',pn:d.part||'',qty:1,price:d.parts||''}]:[]))
-    :buyList(src.name,S.planned.find(p=>p.name===src.name)).map(toRow).filter(Boolean);
-  ov.innerHTML=`<form class="dlg" id="fm"><h2>${isEdit?'Edit done work':'Mark as done'}</h2><p class="sub">${esc(src.name)}</p>
+    :buyList(src.name,Array.isArray(src.buy)?src:S.planned.find(p=>p.name===src.name)).map(toRow).filter(Boolean);
+  openDlg(`<form class="dlg" id="fm"><h2 id="dlg-t">${isEdit?'Edit done work':'Mark as done'}</h2><p class="sub">${esc(src.name)}</p>
   <div class="f">
-   <label>Date *<input type="date" id="f-date" value="${esc(d.date)}" required></label>
+   <label>Date *<input type="date" id="f-date" value="${esc(d.date)}" max="${today()}" required></label>
    <label>Odometer (km) *<input type="number" inputmode="numeric" min="0" id="f-km" value="${esc(d.km)}" required></label>
    <div class="w"><div class="ph"><b>Parts used</b><span id="f-ptot"></span></div><div id="f-rows">${rows.map(rowHTML).join('')}</div>
    <button type="button" class="btn" id="f-add">+ Add part</button></div>
    <label>Labour (€)<input type="number" step="0.01" min="0" inputmode="decimal" id="f-labour" value="${esc(d.labour)}"></label>
-   <label>Workshop<input id="f-shop" value="${esc(d.shop)}"></label>
+   <label>Workshop<input id="f-shop" value="${esc(d.shop)}" list="shops"></label><datalist id="shops">${[...new Set(S.done.map(x=>x.shop).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('')}</datalist>
    <label class="w">Notes<textarea id="f-comment" rows="2">${esc(d.comment)}</textarea></label>
    ${isEdit||isReg?'':`<label class="w chk"><input type="checkbox" id="f-rep" ${src.rep?'checked':''}> Keep in Planned for next time (recurring job)</label>`}
-  </div><div class="err" id="f-err"></div>
-  <div class="acts">${isEdit?'<button type="button" class="btn del" id="f-undo">Move back to Planned</button>':''}<span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Save</button></div></form>`;
-  ov.classList.add('on');
+  </div><div class="err" id="f-err" role="alert"></div>
+  <div class="acts">${isEdit?'<button type="button" class="btn del" id="f-del">Delete</button><button type="button" class="btn" id="f-undo">Move back to Planned</button>':''}<span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Save</button></div></form>`);
   const box=document.getElementById('f-rows');
   const read=()=>[...box.querySelectorAll('.prow')].map(r=>{const o={};r.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());return o});
   const sum=()=>read().reduce((a,r)=>a+(+r.price||0)*(r.qty===''?1:(+r.qty||0)),0);
   const upd=()=>{document.getElementById('f-ptot').textContent='Parts total: '+eur(sum())};upd();
   box.addEventListener('input',upd);
-  box.addEventListener('click',e=>{const b=e.target.closest('.prm');if(b){b.closest('.prow').remove();upd()}});
+  box.addEventListener('click',e=>{const b=e.target.closest('.prm');if(b){b.closest('.prow').remove();dirty=true;upd()}});
   document.getElementById('f-add').onclick=()=>{box.insertAdjacentHTML('beforeend',rowHTML({name:'',brand:'',pn:'',qty:1,price:''}));const ins=box.querySelectorAll('.prow');ins[ins.length-1].querySelector('input').focus();upd()};
   document.getElementById('f-x').onclick=close;
-  if(isEdit)document.getElementById('f-undo').onclick=()=>{S.done=S.done.filter(x=>x.id!==src.id);if(!S.planned.some(p=>p.name===src.name))S.planned.push({id:'p'+S.seq++,name:src.name,cat:src.cat,note:src.note||'',rep:!!src.rep});save()};
+  if(isEdit){
+    sure(document.getElementById('f-del'),'Tap again to delete',()=>{S.done=S.done.filter(x=>x.id!==src.id);save('Deleted')});
+    document.getElementById('f-undo').onclick=()=>{S.done=S.done.filter(x=>x.id!==src.id);if(!S.planned.some(p=>p.name===src.name)&&!src.rid)S.planned.push({id:'p'+S.seq++,name:src.name,cat:src.cat||'Repair',note:src.note||'',rep:!!src.rep});save()};
+  }
   document.getElementById('fm').onsubmit=e=>{e.preventDefault();
     const items=read().filter(r=>r.name||r.brand||r.pn||r.price);
     const priced=items.some(r=>r.price!=='');
     const rec={date:val('f-date'),km:val('f-km'),items,brand:'',part:'',parts:priced?String(Math.round(sum()*100)/100):'',labour:val('f-labour'),shop:val('f-shop'),comment:val('f-comment')};
-    if(!rec.date||rec.km===''){document.getElementById('f-err').textContent='Date and odometer are required.';return}
+    const err=document.getElementById('f-err');
+    if(!rec.date||rec.km===''){err.textContent='Date and odometer are required.';return}
+    if(rec.date>today()){err.textContent='The date is in the future.';return}
     if(isEdit)Object.assign(src,rec);
-    else if(isReg){S.done.push({id:'d'+S.seq++,name:src.name,cat:src.cat,note:src.note,rep:true,...rec});
-      S.planned=S.planned.filter(p=>!(p.name===src.name&&!p.rep));if(+rec.km>(+S.odo.km||0))S.odo={km:rec.km,date:rec.date};save();return}
+    else if(isReg){S.done.push({id:'d'+S.seq++,rid:src.id,name:src.name,cat:src.cat,note:src.note,rep:true,...rec});
+      S.planned=S.planned.filter(p=>!(p.name===src.name&&!p.rep))}
     else{const keep=document.getElementById('f-rep').checked;
       S.done.push({id:'d'+S.seq++,name:src.name,cat:src.cat,note:src.note,rep:keep,...rec});
-      if(keep)src.rep=true;else S.planned=S.planned.filter(p=>p.id!==src.id);}
+      if(keep)src.rep=true;else S.planned=S.planned.filter(p=>p.id!==src.id);tab='done'}
     if(+rec.km>(+S.odo.km||0))S.odo={km:rec.km,date:rec.date};
-    tab='done';save()};
+    save()};
 }
 
 function workForm(p){
   const isNew=!p;p=p||{name:'',cat:'Repair',note:'',rep:false};
-  ov.innerHTML=`<form class="dlg" id="fm"><h2>${isNew?'Add work':'Edit planned work'}</h2><p class="sub">Planned works stay here until you press Done ✓.</p>
+  openDlg(`<form class="dlg" id="fm"><h2 id="dlg-t">${isNew?'Add work':'Edit planned work'}</h2><p class="sub">Planned works stay here until you press Done ✓.</p>
   <div class="f"><label class="w">Work / part *<input id="w-name" value="${esc(p.name)}" required></label>
   <label>Category<select id="w-cat">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
   <label class="chk" style="align-self:end"><input type="checkbox" id="w-rep" ${p.rep?'checked':''}> Recurring job</label>
-  <label class="w">Notes / spec<textarea id="w-note" rows="2">${esc(p.note)}</textarea></label><label class="w">Parts to buy (one per line)<textarea id="w-buy" rows="4" placeholder="e.g. Oil filter (Toyota 04152-YZZA6)">${esc(buyList(p.name,p).join('\n'))}</textarea></label></div><div class="err" id="f-err"></div>
-  <div class="acts">${isNew?'':'<button type="button" class="btn del" id="w-del">Remove</button>'}<span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Save</button></div></form>`;
-  ov.classList.add('on');document.getElementById('w-name').focus();
+  <label class="w">Notes / spec<textarea id="w-note" rows="2">${esc(p.note)}</textarea></label><label class="w">Parts to buy (one per line)<textarea id="w-buy" rows="4" placeholder="e.g. Oil filter (Toyota 04152-YZZA6)">${esc(buyList(p.name,p).join('\n'))}</textarea></label></div><div class="err" id="f-err" role="alert"></div>
+  <div class="acts">${isNew?'':'<button type="button" class="btn del" id="w-del">Remove</button>'}<span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Save</button></div></form>`);
   document.getElementById('f-x').onclick=close;
-  if(!isNew){const b=document.getElementById('w-del');b.onclick=()=>{if(b.dataset.sure){S.planned=S.planned.filter(x=>x.id!==p.id);save()}else{b.dataset.sure=1;b.textContent='Tap again to remove'}}}
+  if(!isNew)sure(document.getElementById('w-del'),'Tap again to remove',()=>{S.planned=S.planned.filter(x=>x.id!==p.id);save('Removed')});
   document.getElementById('fm').onsubmit=e=>{e.preventDefault();const name=val('w-name');if(!name){document.getElementById('f-err').textContent='Name is required.';return}
     const rec={name,cat:document.getElementById('w-cat').value,note:val('w-note'),rep:document.getElementById('w-rep').checked,buy:document.getElementById('w-buy').value.split('\n').map(x=>x.trim()).filter(Boolean)};
     if(isNew)S.planned.push({id:'p'+S.seq++,...rec});else Object.assign(p,rec);tab='planned';save()};
 }
 
-function buildDoc(){
-  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
-}
-async function save(){
-  close();try{location.hash=tab}catch(e){}render();
-  if(!api){toast.textContent='Not saved: this view cannot save changes.';toast.style.display='block';setTimeout(()=>toast.style.display='none',4000);return}
-  toast.textContent='Saving…';toast.style.display='block';
-  try{await api.publish(buildDoc())}catch(e){toast.textContent='Could not save ('+(e&&e.message||'error')+'). Try again.';setTimeout(()=>toast.style.display='none',5000)}
+function regForm(r){
+  const isNew=!r;r=r||{name:'',grp:'',cat:'Fluids & filters',km:'',mo:'',note:''};
+  const G=[...new Set(S.regular.map(x=>x.grp))];
+  openDlg(`<form class="dlg" id="fm"><h2 id="dlg-t">${isNew?'Add regular job':'Edit regular job'}</h2><p class="sub">The job is due at whichever interval comes first.</p>
+  <div class="f"><label class="w">Job *<input id="r-name" value="${esc(r.name)}" required></label>
+  <label>Every … km<input type="number" min="0" step="500" inputmode="numeric" id="r-km" value="${esc(r.km||'')}" placeholder="e.g. 10000"></label>
+  <label>Every … months<input type="number" min="0" inputmode="numeric" id="r-mo" value="${esc(r.mo||'')}" placeholder="e.g. 12"></label>
+  <label>Group<input id="r-grp" value="${esc(r.grp)}" list="grps" placeholder="e.g. Every year"></label><datalist id="grps">${G.map(g=>`<option value="${esc(g)}">`).join('')}</datalist>
+  <label>Category<select id="r-cat">${CATS.map(c=>`<option ${c===r.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+  <label class="w">Notes / spec<textarea id="r-note" rows="2">${esc(r.note)}</textarea></label>
+  <label class="w">Parts to buy (one per line)<textarea id="r-buy" rows="3">${esc(buyList(r.name,r).join('\n'))}</textarea></label></div><div class="err" id="f-err" role="alert"></div>
+  <div class="acts">${isNew?'':'<button type="button" class="btn del" id="r-del">Remove</button>'}<span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Save</button></div></form>`);
+  document.getElementById('f-x').onclick=close;
+  if(!isNew)sure(document.getElementById('r-del'),'Tap again to remove',()=>{S.regular=S.regular.filter(x=>x.id!==r.id);save('Removed')});
+  document.getElementById('fm').onsubmit=e=>{e.preventDefault();const err=document.getElementById('f-err');
+    const rec={name:val('r-name'),grp:val('r-grp')||'Other',cat:document.getElementById('r-cat').value,km:Math.max(0,Math.round(+val('r-km')||0)),mo:Math.max(0,Math.round(+val('r-mo')||0)),note:val('r-note'),buy:document.getElementById('r-buy').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+    if(!rec.name){err.textContent='Job name is required.';return}
+    if(!rec.km&&!rec.mo){err.textContent='Enter a km interval, a month interval, or both.';return}
+    if(isNew)S.regular.push({id:'r'+S.seq++,...rec});
+    else{S.done.forEach(d=>{if(!d.rid&&d.name===r.name)d.rid=r.id});Object.assign(r,rec)}
+    tab='regular';save()};
 }
 
-root.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab]');if(!b)return;
-  if(b.dataset.tab){tab=b.dataset.tab;try{location.hash=tab}catch(x){}render();return}
+let dl;
+async function download(name,text,type){
+  if(dl===undefined){try{dl=await window.claude?.use?.('downloads')||null}catch(e){dl=null}}
+  if(dl){try{await dl.save({filename:name,data:text})}catch(e){if(e&&e.code!=='declined')say('Could not download the file here ('+(e&&e.code||'error')+').',5000)}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+function csv(){
+  const c=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s)&&isNaN(+s))s="'"+s;return /[",\n;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const rows=[['Date','Odometer (km)','Work','Category','Parts used','Parts (EUR)','Labour (EUR)','Total (EUR)','Workshop','Notes']];
+  [...S.done].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).forEach(d=>rows.push([d.date,d.km,d.name,d.cat,
+    Array.isArray(d.items)?d.items.map(i=>[i.name,[i.brand,i.pn].filter(Boolean).join(' '),+i.qty>1?'x'+i.qty:''].filter(Boolean).join(' ')).join('; '):[d.brand,d.part].filter(Boolean).join(' '),
+    d.parts,d.labour,tot(d).toFixed(2),d.shop,d.comment]));
+  return '﻿'+rows.map(r=>r.map(c).join(',')).join('\r\n');
+}
+function restore(f){
+  const rd=new FileReader();
+  rd.onload=()=>{let data;try{data=JSON.parse(rd.result)}catch(e){data=null}
+    if(!data||!Array.isArray(data.planned)||!Array.isArray(data.done)){say('That file is not a service log backup.',4000);return}
+    openDlg(`<form class="dlg" id="fm"><h2 id="dlg-t">Restore backup?</h2><p class="sub">${esc(f.name)}</p>
+    <p>The backup has ${data.planned.length} planned, ${(data.regular||[]).length} regular and ${data.done.length} done works. It replaces everything in the log now (${S.planned.length} planned, ${S.done.length} done).</p>
+    <div class="acts"><span class="sp"></span><button type="button" class="btn" id="f-x">Cancel</button><button class="btn pri">Replace my log</button></div></form>`);
+    document.getElementById('f-x').onclick=close;
+    document.getElementById('fm').onsubmit=e=>{e.preventDefault();Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,data);
+      S.regular=Array.isArray(S.regular)?S.regular:[];S.odo=S.odo&&typeof S.odo==='object'?S.odo:{km:'',date:''};
+      S.seq=Math.max(+S.seq||0,...[...S.planned,...S.done,...S.regular].map(x=>+String(x.id||'').replace(/\D/g,'')||0))+1;save('Backup restored')}};
+  rd.readAsText(f);
+}
+
+function buildDoc(){
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CT 200h service log</title><meta name="claude:search" content="A car service logbook for a hybrid hatchback: planned jobs, regular maintenance intervals with due dates, and a history of done work with costs. It has a studio header with a 3D model of the car you can turn, a cost-by-category bar chart, search, and backup export."><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</'+'script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="root"><div class="wrap"><header><h1>Lexus CT 200h service log</h1><p>Loading…</p></header></div></div>\n<script type="application/json" id="state">'+JSON.stringify(S).replace(/</g,'\\u003c')+'</'+'script>\n<script id="app">'+JS+'</'+'script></body></html>';
+}
+let busy=false,again=false;
+async function save(msg){
+  close();try{location.hash=tab}catch(e){}render();
+  if(!api){say(gate()?'Sign in first to save changes.':'Not saved: this view cannot save changes.',4000);return}
+  if(busy){again=true;return}
+  busy=true;say('Saving…');
+  try{do{again=false;await(api.save?api.save():api.publish(buildDoc()))}while(again);say(msg||'Saved',1500)}
+  catch(e){say('Could not save ('+(e&&e.message||'error')+'). Try again.',6000)}
+  finally{busy=false}
+}
+
+root.addEventListener('click',e=>{const b=e.target.closest('[data-act],[data-tab],[data-cy]');if(!b)return;
+  if(b.dataset.tab){go(b.dataset.tab);return}
+  if(b.dataset.cy!=null){cy=b.dataset.cy;render();const n=root.querySelector(`[data-cy="${cy}"]`);if(n)n.focus();return}
   const id=b.dataset.id,a=b.dataset.act;
   if(a==='add')workForm();
   else if(a==='edit')workForm(S.planned.find(p=>p.id===id));
   else if(a==='done')doneForm(S.planned.find(p=>p.id===id),false);
   else if(a==='editdone')doneForm(S.done.find(d=>d.id===id),true);
   else if(a==='regdone')doneForm(S.regular.find(r=>r.id===id),false,true);
+  else if(a==='regedit')regForm(S.regular.find(r=>r.id===id));
+  else if(a==='regadd')regForm();
+  else if(a==='signin')signIn();
+  else if(a==='signout'){if(FB)FB.A.signOut(FB.auth)}
+  else if(a==='rmphoto'){delete S.photo;delete S.photoCredit;save('Photo removed')}
+  else if(a==='exp-json')download('ct200h-service-log-'+today()+'.json',JSON.stringify(S,null,1),'application/json');
+  else if(a==='exp-csv')download('ct200h-done-works-'+today()+'.csv',csv(),'text/csv;charset=utf-8');
 });
-root.addEventListener('submit',e=>{if(e.target.id!=='odo')return;e.preventDefault();const v=document.getElementById('odo-km').value.trim();if(v==='')return;S.odo={km:v,date:today()};save()});
-root.addEventListener('change',e=>{if(e.target.id!=='photo'||!e.target.files[0])return;const f=e.target.files[0],u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{const w=Math.min(1100,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);S.photo=c.toDataURL('image/jpeg',.8);S.photoCredit='';save()};
-  im.onerror=()=>{toast.textContent='That file could not be read as an image.';toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)};im.src=u});
+function go(t,focus){tab=t;try{location.hash=tab}catch(x){}render();if(focus)document.getElementById('tab-'+t).focus()}
+root.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t.matches('[role=button][data-act]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click();return}
+  if(t.matches('[role=tab]')&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const i=TABS.indexOf(tab),n=TABS.length;
+    go(TABS[e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:n-1))%n],true)}
+});
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;tip.setAttribute('aria-hidden','true');document.body.appendChild(tip);
+function showTip(el){const r=el.getBoundingClientRect();tip.innerHTML=el.dataset.tip;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=Math.min(window.innerWidth-w-8,Math.max(8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px'}
+root.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el);else tip.hidden=true});
+root.addEventListener('mouseleave',()=>{tip.hidden=true});
+root.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el);else tip.hidden=true});
+window.addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+root.addEventListener('input',e=>{if(e.target.id==='q')filterDone()});
+root.addEventListener('submit',e=>{if(e.target.id!=='odo')return;e.preventDefault();const v=document.getElementById('odo-km').value.trim();if(v===''||+v<0)return;
+  const maxDone=S.done.reduce((m,d)=>Math.max(m,+d.km||0),0);
+  if(+v<maxDone){say(`The odometer can't be below ${km(maxDone)}: a done work is already logged at that reading.`,5000);return}
+  S.odo={km:String(+v),date:today()};save('Odometer updated')});
+root.addEventListener('change',e=>{
+  if(e.target.id==='imp'&&e.target.files[0]){restore(e.target.files[0]);e.target.value='';return}
+  if(e.target.id!=='photo'||!e.target.files[0])return;const f=e.target.files[0],u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const w=Math.min(1100,im.naturalWidth),h=Math.round(im.naturalHeight*w/im.naturalWidth),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);S.photo=c.toDataURL('image/jpeg',.8);S.photoCredit='';save('Photo saved')};
+  im.onerror=()=>{URL.revokeObjectURL(u);say('That file could not be read as an image.',4000)};im.src=u});
 window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==tab){tab=t;render()}});
-render();
-(async()=>{try{api=await window.claude?.use?.('artifact')}catch(e){api=null}if(!api){ro=true;render()}})();
+// ---- Hosted app (GitHub Pages): Google sign-in + Firestore sync, or this device only when no Firebase config ----
+let mode='artifact',user,authReady=false,FB=null,unsub=null,pend=false;
+const LS='ct200h-service-log';
+function replaceS(d){if(!d||!Array.isArray(d.planned)||!Array.isArray(d.done))return false;Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,d);
+  S.regular=Array.isArray(S.regular)?S.regular:[];S.odo=S.odo&&typeof S.odo==='object'?S.odo:{km:'',date:''};return true}
+function useLocal(){try{const j=localStorage.getItem(LS);if(j)replaceS(JSON.parse(j))}catch(e){}
+  api={save:async()=>{localStorage.setItem(LS,JSON.stringify(S))}};ro=false;render()}
+async function hosted(){
+  const cfg=window.FB_CONFIG;if(!cfg||!cfg.apiKey){mode='local';useLocal();return}
+  mode='cloud';render();
+  const B='https://www.gstatic.com/firebasejs/13.4.0/';
+  const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const app=initializeApp(cfg),auth=A.getAuth(app);let db;
+  try{db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){db=F.getFirestore(app)}
+  FB={A,F,auth,db};A.getRedirectResult(auth).catch(e=>say('Sign-in failed ('+(e.code||'error')+').',6000));
+  A.onAuthStateChanged(auth,u=>{user=u;authReady=true;if(unsub){unsub();unsub=null}api=null;
+    if(!u){render();return}
+    const ref=F.doc(db,'logs',u.uid);let first=true;
+    api={save:async()=>F.setDoc(ref,{data:JSON.stringify(S),at:Date.now(),by:u.email||''})};
+    unsub=F.onSnapshot(ref,snap=>{
+      if(!snap.exists()){if(first){first=false;let seed=null;try{seed=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(seed)replaceS(seed);api.save().catch(()=>{})}render();return}
+      first=false;if(snap.metadata.hasPendingWrites)return;
+      let d;try{d=JSON.parse(snap.data().data)}catch(e){return}
+      if(replaceS(d)){if(ov.classList.contains('on'))pend=true;else render()}
+    },e=>say('Sync error ('+(e.code||'error')+'). Your changes stay on this device until it reconnects.',6000));
+    render()})}
+async function signIn(){if(!FB)return;const {A,auth}=FB,pr=new A.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  try{await A.signInWithPopup(auth,pr)}catch(e){if(/popup|cancelled-popup|operation-not-supported/.test(e.code||'')&&e.code!=='auth/popup-closed-by-user')await A.signInWithRedirect(auth,pr);else if(e.code!=='auth/popup-closed-by-user')say('Sign-in failed ('+(e.code||'error')+').',6000)}}
+const gate=()=>mode==='cloud'&&!user;
+function gateHTML(){return `<div class="hero"><div class="in"><div><p class="kick">Service log</p><h1>Lexus CT 200h</h1><p>2011 · 1.8 Hybrid · White</p></div>${carPic()}</div></div>
+  <div class="wrap"><div class="signin">${authReady?`<h2>Sign in to open your log</h2><p>Your log is saved to your Google account, so your phone and computer show the same entries.</p><button class="btn pri" data-act="signin">Sign in with Google</button>`:'<p>Loading…</p>'}</div></div>`}
+function acctHTML(){return mode==='cloud'&&user?`<section class="acct"><span>Synced to <b>${esc(user.email||user.displayName||'your account')}</b></span><button class="btn" data-act="signout">Sign out</button></section>`
+  :mode==='local'?'<section class="acct"><span>Saved on this device only. Cloud sync is not set up yet.</span></section>':''}
+render();load3d();
+if('serviceWorker' in navigator&&!window.claude&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{try{api=await window.claude?.use?.('artifact')}catch(e){api=null}
+  if(api)return;
+  if(!window.claude&&/^https?:$/.test(location.protocol)){try{await hosted()}catch(e){mode='local';useLocal();say('Cloud sync could not start: saving on this device only.',6000)}return}
+  ro=true;render()})();
 }</script></body></html>
