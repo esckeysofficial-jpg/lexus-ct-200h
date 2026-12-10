@@ -49,7 +49,7 @@ input,select,textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:1
 .hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:24px;align-items:center}
 .hero h1{font-size:clamp(34px,6vw,56px);margin:0;letter-spacing:-.01em}.hero p{margin:6px 0 0;color:#a9b6d3}.hero .kick{font:600 13px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9c3d6;margin:0 0 6px}
 .hero svg.car{width:100%;height:auto;display:block}
-.stage{position:relative;aspect-ratio:720/290}.stage canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}.stage.on svg.car{visibility:hidden}.hint{font-size:13px;color:#a4abb8;margin-top:-4px;display:none}.stage.on+.hint{display:block}
+.stage{position:relative;aspect-ratio:720/290}.stage canvas{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}.stage:not(.fb) svg.car{visibility:hidden}.stage:not(.on):not(.fb)::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.75);animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.hint{font-size:13px;color:#a4abb8;margin-top:-4px;display:none}.stage.on+.hint{display:block}
 .hero .stats{max-width:1100px;margin:22px auto 0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
 .item{transition:transform .15s,box-shadow .15s;border-left:4px solid var(--c,var(--line))}.item:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
@@ -142,7 +142,7 @@ const rowHTML=r=>`<div class="prow"><label class="pw">Part<input data-k="name" v
   <button type="button" class="btn del prm" aria-label="Remove this part">Remove part</button></div>`;
 const itemsText=d=>Array.isArray(d.items)&&d.items.length?d.items.map(i=>`<div class="pi"><b>${esc(i.name||'Part')}</b>${i.brand||i.pn?` · ${esc([i.brand,i.pn].filter(Boolean).join(' '))}`:''}${+i.qty>1?` ×${esc(i.qty)}`:''}${i.price!==''&&i.price!=null?` · ${esc(eur((+i.price||0)*(+i.qty||1)))}`:''}</div>`).join(''):(esc(d.brand)+(d.part?`<br><small>${esc(d.part)}</small>`:''));
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
-const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:`<div class="stage${C3?' on':''}">${CAR}</div><div class="hint">Drag the car to turn it</div>`}${okPhoto(S.photo)?'<button type="button" class="photo-btn" data-act="rmphoto">Show the 3D car instead</button>':''}</div>`;
+const carPic=()=>`<div class="pic">${okPhoto(S.photo)?`<img class="carimg" src="${S.photo}" alt="Photo of the car">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`:`<div class="stage${C3?' on':C3fail?' fb':''}">${CAR}</div><div class="hint">Drag the car to turn it</div>`}${okPhoto(S.photo)?'<button type="button" class="photo-btn" data-act="rmphoto">Show the 3D car instead</button>':''}</div>`;
 function buildCar3D(THREE,host,model){
   const W=()=>host.clientWidth||600,H=()=>host.clientHeight||300;
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
@@ -319,13 +319,15 @@ async function loadModel(THREE){
   const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(buf.buffer,'');
   const m=g.scene;styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
   const b=new THREE.Box3().setFromObject(m),w=new THREE.Group();m.position.set(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);w.add(m);return w}
-let C3=null;
+let C3=null,C3fail=false;
+function fail3d(){if(C3)return;C3fail=true;const st=root.querySelector('.stage');if(st)st.classList.add('fb')}
 function mount3d(){const st=root.querySelector('.stage');if(st&&C3){st.classList.add('on');C3.attach(st)}}
 async function load3d(){
-  try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))return;
+  setTimeout(fail3d,25000);
+  try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl'))){fail3d();return}
     const THREE=await import('three');let model=null;
     try{model=await loadModel(THREE)}catch(e){model=null}
-    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body,model);mount3d()}catch(e){C3=null}
+    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body,model);mount3d()}catch(e){C3=null;fail3d()}
 }
 let q='';
 function regHTML(){
