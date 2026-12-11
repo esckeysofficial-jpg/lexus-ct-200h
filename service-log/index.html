@@ -159,7 +159,7 @@ function norm(d){
     if(!cars.length)return null;return{v:2,cur:String(d.cur||cars[0].id),cars}}
   if(Array.isArray(d.planned)&&Array.isArray(d.done))return{v:2,cur:LEXUS.id,cars:[fixLog(Object.assign({},LEXUS,d)),e36()]};
   return null}
-const CURKEY='ct200h-service-log-car';
+const NS=window.DATA_NS||'';const CURKEY='ct200h-service-log-car'+NS;
 let GAR=norm(JSON.parse(document.getElementById('state').textContent)),S;
 function pickCar(id){let want=id;if(!want){try{want=localStorage.getItem(CURKEY)}catch(e){}}
   S=GAR.cars.find(c=>c.id===want)||GAR.cars.find(c=>c.id===GAR.cur)||GAR.cars[0];GAR.cur=S.id;
@@ -698,7 +698,7 @@ root.addEventListener('change',e=>{
 window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==tab){tab=t;render()}});
 // ---- Hosted app (GitHub Pages): Google sign-in + Firestore sync, or this device only when no Firebase config ----
 let mode='artifact',user,authReady=false,FB=null,unsub=null,pend=false;
-const LS='ct200h-service-log';
+const LS='ct200h-service-log'+NS;
 // Replace the whole garage (from sync, this device, or a backup). Keeps the car this device is showing.
 function replaceS(d){const g=norm(d);if(!g)return false;const keep=S&&S.id;GAR=g;pickCar(keep);return true}
 function useLocal(){try{const j=localStorage.getItem(LS);if(j)replaceS(JSON.parse(j))}catch(e){}
@@ -713,7 +713,7 @@ async function hosted(){
   FB={A,F,auth,db};A.getRedirectResult(auth).catch(e=>say('Sign-in failed ('+(e.code||'error')+').',6000));
   A.onAuthStateChanged(auth,u=>{user=u;authReady=true;if(unsub){unsub();unsub=null}api=null;
     if(!u){render();return}
-    const ref=F.doc(db,'logs',u.uid);let first=true;
+    const ref=F.doc(db,'logs'+NS,u.uid);let first=true;
     api={save:async()=>F.setDoc(ref,{data:JSON.stringify(GAR),at:Date.now(),by:u.email||''})};
     unsub=F.onSnapshot(ref,snap=>{
       if(!snap.exists()){if(first){first=false;let seed=null;try{seed=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}if(seed)replaceS(seed);api.save().catch(()=>{})}render();return}
