@@ -1,6 +1,6 @@
 // Offline support: the app shell is served network-first (so updates show up),
 // libraries and fonts from CDNs are cached after first use.
-const V='ct200h-v3';
+const V='ct200h-v4';
 const SHELL=['./','index.html','car-model.txt','e36-model.txt','manifest.webmanifest','firebase-config.js','icon-192.png','icon-512.png','apple-touch-icon.png'];
 const CDN=/^https:\/\/(cdn\.jsdelivr\.net|www\.gstatic\.com\/firebasejs|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
