@@ -210,9 +210,9 @@ const rowHTML=r=>`<div class="prow"><label class="pw">Part<input data-k="name" v
   <button type="button" class="btn del prm" aria-label="Remove this part">Remove part</button></div>`;
 const itemsText=d=>Array.isArray(d.items)&&d.items.length?d.items.map(i=>`<div class="pi"><b>${esc(i.name||'Part')}</b>${i.brand||i.pn?` · ${esc([i.brand,i.pn].filter(Boolean).join(' '))}`:''}${+i.qty>1?` ×${esc(i.qty)}`:''}${i.price!==''&&i.price!=null?` · ${esc(eur((+i.price||0)*(+i.qty||1)))}`:''}</div>`).join(''):(esc(d.brand)+(d.part?`<br><small>${esc(d.part)}</small>`:''));
 const okPhoto=p=>typeof p==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p);
-const carPic=()=>{const ph=okPhoto(S.photo),three=S.kind==='ct200h';
+const carPic=()=>{const ph=okPhoto(S.photo),k=S.kind,three=!!MODELS[k];
   const art=ph?`<img class="carimg" src="${S.photo}" alt="Photo of the ${esc(S.title)}">${S.photoCredit?`<div class="credit">${esc(S.photoCredit)}</div>`:''}`
-    :three?`<div class="stage${C3?' on':C3fail?' fb':''}">${CAR}</div><div class="hint">Drag the car to turn it</div>`
+    :three?`<div class="stage${C3S[k]?' on':C3F[k]?' fb':''}" data-kind="${esc(k)}">${k==='e36'?E36:CAR}</div><div class="hint">Drag the car to turn it</div>`
     :S.kind==='e36'?E36:'<div class="nopic">No picture yet</div>';
   const btn=ph?`<button type="button" class="photo-btn" data-act="rmphoto">${three?'Show the 3D car instead':S.kind==='e36'?'Show the drawing instead':'Remove photo'}</button>`
     :three||gate()?'':`<label class="photo-btn">Use my own photo<input type="file" id="photo" class="vh" accept="image/*"></label>`;
@@ -386,23 +386,33 @@ function styleCar(THREE,root){
     const fix=m=>pick(m.name,w)||m;o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);o.castShadow=true;o.receiveShadow=false});
   return M}
 // Real car model (car-model.txt beside this page: the GLB as base64, since artifacts only serve text and media types): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
-async function loadModel(THREE){
+// 3D models beside this page (GLB as base64 text, since artifacts only serve text and media types), meshopt-compressed.
+// ct200h: pre-facelift CT 200h assembled from parts. e36: Andrey's own E36 Cabrio model, painted red.
+const MODELS={ct200h:'car-model.txt',e36:'e36-model.txt'};
+function styleE36(THREE,root){
+  const paint=new THREE.MeshPhysicalMaterial({color:0xb5121b,roughness:.28,metalness:0,clearcoat:1,clearcoatRoughness:.05});
+  root.traverse(o=>{if(!o.isMesh)return;if(o.material&&o.material.name==='paint')o.material=paint;
+    if(o.material&&o.material.transparent)o.material.depthWrite=false;o.castShadow=true;o.receiveShadow=false})}
+async function loadModel(THREE,kind){
   const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
-  const r=await fetch('car-model.txt');if(!r.ok)throw new Error('no model');
+  const r=await fetch(MODELS[kind]);if(!r.ok)throw new Error('no model');
   const b64=atob((await r.text()).trim()),buf=new Uint8Array(b64.length);for(let i=0;i<b64.length;i++)buf[i]=b64.charCodeAt(i);
   const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(buf.buffer,'');
-  const m=g.scene;styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
+  const m=g.scene;if(kind==='e36'){styleE36(THREE,m)}else styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
   const b=new THREE.Box3().setFromObject(m),w=new THREE.Group();m.position.set(-(b.min.x+b.max.x)/2,-b.min.y,-(b.min.z+b.max.z)/2);w.add(m);return w}
-let C3=null,C3fail=false;
-function fail3d(){if(C3)return;C3fail=true;const st=root.querySelector('.stage');if(st)st.classList.add('fb')}
-let started3d=false;
-function mount3d(){const st=root.querySelector('.stage');if(!st)return;if(!started3d){started3d=true;load3d();return}if(C3){st.classList.add('on');C3.attach(st)}}
-async function load3d(){
-  setTimeout(fail3d,25000);
-  try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl'))){fail3d();return}
+// One 3D viewer per car kind, made the first time that car is shown.
+const C3S={},C3F={},C3GO={};
+const curStage=k=>{const st=root.querySelector('.stage');return st&&st.dataset.kind===k?st:null};
+function fail3d(k){if(C3S[k])return;C3F[k]=true;const st=curStage(k);if(st)st.classList.add('fb')}
+function mount3d(){const st=root.querySelector('.stage');if(!st)return;const k=st.dataset.kind;
+  if(!C3GO[k]){C3GO[k]=true;load3d(k);return}if(C3S[k]){st.classList.add('on');C3S[k].attach(st)}}
+async function load3d(k){
+  setTimeout(()=>fail3d(k),25000);
+  try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl'))){fail3d(k);return}
     const THREE=await import('three');let model=null;
-    try{model=await loadModel(THREE)}catch(e){model=null}
-    C3=buildCar3D(THREE,root.querySelector('.stage')||document.body,model);mount3d()}catch(e){C3=null;fail3d()}
+    try{model=await loadModel(THREE,k)}catch(e){model=null}
+    if(!model&&k!=='ct200h'){fail3d(k);return}
+    C3S[k]=buildCar3D(THREE,curStage(k)||document.body,model);mount3d()}catch(e){C3S[k]=null;fail3d(k)}
 }
 let q='';
 function regHTML(){
