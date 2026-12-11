@@ -7,7 +7,7 @@ set -e
 OUT="${1:-_site}"
 ENV="${2:-prod}"
 rm -rf "$OUT" && mkdir -p "$OUT"
-cp service-log/index.html service-log/car-model.txt "$OUT"/
+cp service-log/index.html service-log/car-model.txt service-log/e36-model.txt "$OUT"/
 cp web/manifest.webmanifest web/sw.js web/firebase-config.js web/*.png "$OUT"/
 if [ "$ENV" = dev ]; then cp web/dev-env.js "$OUT"/; fi
 # Add the install and config tags to the page head (first </title> only; the second is inside the artifact's save code).
