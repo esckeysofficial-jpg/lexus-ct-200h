@@ -396,7 +396,7 @@ function styleE36(THREE,root){
     if(o.material&&o.material.transparent)o.material.depthWrite=false;o.castShadow=true;o.receiveShadow=false})}
 async function loadModel(THREE,kind){
   const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
-  const r=await fetch(MODELS[kind]);if(!r.ok)throw new Error('no model');
+  const r=await fetch(MODELS[kind],{cache:'no-cache'});if(!r.ok)throw new Error('no model');
   const b64=atob((await r.text()).trim()),buf=new Uint8Array(b64.length);for(let i=0;i<b64.length;i++)buf[i]=b64.charCodeAt(i);
   const l=new GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);const g=await l.parseAsync(buf.buffer,'');
   const m=g.scene;if(kind==='e36'){styleE36(THREE,m)}else styleCar(THREE,m);m.rotation.y=Math.PI/2;m.updateMatrixWorld(true);
