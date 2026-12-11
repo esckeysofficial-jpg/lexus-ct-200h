@@ -1,24 +1,50 @@
 name: Deploy app to GitHub Pages
+# One Pages site, two versions:
+#   main -> https://esckeysofficial-jpg.github.io/lexus-ct-200h/      (prod)
+#   dev  -> https://esckeysofficial-jpg.github.io/lexus-ct-200h/dev/  (dev preview, separate data)
+# Every deploy builds both branches. A push to dev asks the main-branch workflow to redeploy,
+# because the github-pages environment only accepts deploys from main.
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  trigger-from-dev:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: sh web/build.sh
+        with:
+          ref: main
+          path: prod
+      - name: Check out dev (falls back to main if there is no dev branch)
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" dev >/dev/null; then
+            git clone --depth 1 --branch dev "$url" devsrc
+          else
+            cp -r prod devsrc
+          fi
+      - run: cd prod && sh web/build.sh "$GITHUB_WORKSPACE/_site"
+      - run: cd devsrc && sh web/build.sh "$GITHUB_WORKSPACE/_site/dev" dev
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
