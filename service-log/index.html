@@ -76,6 +76,7 @@ input,select,textarea{width:100%;font:16px Barlow,system-ui,sans-serif;padding:1
 .hero .stat{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);backdrop-filter:blur(4px)}.hero .stat span{color:#a9b6d3}.hero .stat .num{color:#fff}.hero .stat.warn .num{color:#ffb86b}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.f{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}.stack tr[hidden]{display:none}}
 [hidden]{display:none!important}
+.credits{color:var(--mut);font-size:12px;margin:18px 0 0}.credits a{color:inherit}
 .cars{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.cars button{font:600 15px Barlow,system-ui,sans-serif;min-height:40px;padding:6px 14px;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.07);color:#dfe5ef;border:1px solid rgba(255,255,255,.22)}.cars button[aria-pressed=true]{background:#fff;color:#1b1d21;border-color:#fff}.cars button:focus-visible,.carx button:focus-visible{outline:3px solid #6ea6ff;outline-offset:2px}
 .carx{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}.carx button{background:none;border:0;padding:6px 0;min-height:36px;color:#a9b6d3;font:500 14px Barlow,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .nopic{aspect-ratio:720/290;display:grid;place-items:center;border:1px dashed rgba(255,255,255,.25);border-radius:18px;color:#a9b6d3}
@@ -388,11 +389,12 @@ function styleCar(THREE,root){
 // Real car model (car-model.txt beside this page: the GLB as base64, since artifacts only serve text and media types): pre-facelift CT 200h, assembled from parts, meshopt-compressed.
 // 3D models beside this page (GLB as base64 text, since artifacts only serve text and media types), meshopt-compressed.
 // ct200h: pre-facelift CT 200h assembled from parts. e36: Andrey's own E36 Cabrio model, painted red.
+const CREDIT_E36='<p class="credits">3D car: Andrey\'s E36 Cabrio. M3 front bumper from <a href="https://sketchfab.com/3d-models/1997-bmw-m3-e36-16c6f03483b24d7da3f88cd253a33cc7" rel="noopener" target="_blank">1997 BMW M3 E36</a> by OUTPISTON (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank">CC BY-NC-SA 4.0</a>). Wheels from <a href="https://sketchfab.com/3d-models/1995-alpina-b8-46-coupe-e36-77518c82001f47dc9c88c98a8dc74166" rel="noopener" target="_blank">1995 Alpina B8 4.6 Coupe (E36)</a> by tonielpro520 (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>). Both changed: fitted to this car, recoloured.</p>';
 const MODELS={ct200h:'car-model.txt',e36:'e36-model.txt'};
 function styleE36(THREE,root){
   const pm={};// red paint from the model's own red skin texture, with a clearcoat
   root.traverse(o=>{if(!o.isMesh)return;const m=o.material;
-    if(m&&m.name==='paint'){const k=m.map?m.map.uuid:'';o.material=pm[k]=pm[k]||new THREE.MeshPhysicalMaterial({map:m.map,color:m.map?0xffffff:0xb5121b,roughness:.28,metalness:0,clearcoat:1,clearcoatRoughness:.05})}
+    if(m&&m.name==='paint'){const k=m.map?m.map.uuid:m.color.getHexString();o.material=pm[k]=pm[k]||new THREE.MeshPhysicalMaterial({map:m.map,color:m.map?0xffffff:m.color,roughness:.28,metalness:0,clearcoat:1,clearcoatRoughness:.05})}
     if(o.material&&o.material.transparent)o.material.depthWrite=false;o.castShadow=true;o.receiveShadow=false})}
 async function loadModel(THREE,kind){
   const [{GLTFLoader},{MeshoptDecoder}]=await Promise.all([import('three/addons/loaders/GLTFLoader.js'),import('three/addons/libs/meshopt_decoder.module.js')]);
@@ -495,7 +497,7 @@ function render(){
   :tab==='regular'?regHTML():doneHTML(done)}
   </div>
   <section class="data" aria-label="Backup"><div><b>Your data</b><small>Keep a copy of the whole log, restore it, or open your history in a spreadsheet.</small></div>
-   <button class="btn" data-act="exp-json">Download backup</button><button class="btn" data-act="exp-csv"${S.done.length?'':' disabled'}>Export done works (CSV)</button><label class="btn">Restore backup<input type="file" id="imp" class="vh" accept=".json,application/json"></label></section>${acctHTML()}
+   <button class="btn" data-act="exp-json">Download backup</button><button class="btn" data-act="exp-csv"${S.done.length?'':' disabled'}>Export done works (CSV)</button><label class="btn">Restore backup<input type="file" id="imp" class="vh" accept=".json,application/json"></label></section>${acctHTML()}${S.kind==='e36'?CREDIT_E36:''}
   </div>`;
   if(ro)document.getElementById('ro').style.display='block';
   if(tab==='done')filterDone();
